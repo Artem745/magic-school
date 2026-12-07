@@ -1,4 +1,3 @@
-
 CREATE OR REPLACE PROCEDURE dodaj_ucznia (
   p_imie            IN  uczen.imie%TYPE,
   p_nazwisko        IN  uczen.nazwisko%TYPE,
