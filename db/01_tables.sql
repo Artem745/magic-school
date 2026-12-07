@@ -159,5 +159,5 @@ CREATE TABLE ocena_import (
 );
 
 PROMPT
-PROMPT === Utworzone tabele ===
+PROMPT Utworzone tabele
 SELECT table_name FROM user_tables ORDER BY table_name;
