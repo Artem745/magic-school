@@ -13,16 +13,30 @@ venv/
 # Node / React
 node_modules/
 dist/
+dist-ssr/
 build/
+*.local
 
 # Docker i dane bazy
 oracle-data/
 
+# Logi
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
 # Edytory i system
 .idea/
 .vscode/
+!.vscode/extensions.json
 .DS_Store
 Thumbs.db
-
-# Logi
-*.log
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
