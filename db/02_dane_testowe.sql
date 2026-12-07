@@ -172,7 +172,7 @@ COMMIT;
 SET FEEDBACK ON
 
 PROMPT
-PROMPT === Liczba wierszy w tabelach ===
+PROMPT Liczba wierszy w tabelach
 SELECT 'NAUCZYCIEL' AS tabela, COUNT(*) AS wierszy FROM nauczyciel
 UNION ALL SELECT 'DOM',          COUNT(*) FROM dom
 UNION ALL SELECT 'UCZEN',        COUNT(*) FROM uczen
