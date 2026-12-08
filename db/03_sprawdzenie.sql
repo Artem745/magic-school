@@ -60,6 +60,6 @@ JOIN ewidencja e     ON e.id_ewidencji = z.id_ewidencji
 ORDER BY z.poziom_trudnosci;
 
 PROMPT
-PROMPT === 7. Test CHECK: ocena 7 musi zostac odrzucona (oczekiwany blad ORA-02290) ===
+PROMPT 7. Test CHECK: ocena 7 musi zostac odrzucona (oczekiwany blad ORA-02290)
 INSERT INTO ocena (id_zapisu, wartosc) VALUES ((SELECT MIN(id_zapisu) FROM zapis), 7);
 ROLLBACK;
