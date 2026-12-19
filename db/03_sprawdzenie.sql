@@ -41,14 +41,14 @@ JOIN dom d ON d.id_domu = u.id_domu
 ORDER BY u.srednia_ogolna DESC NULLS LAST;
 
 PROMPT
-PROMPT 5. Oceny jednego ucznia (Jan Kowalski)
+PROMPT 5. Oceny jednego ucznia (Harry Potter)
 SELECT p.nazwa AS przedmiot, s.nazwa AS semestr, o.wartosc, o.waga, o.opis, o.anulowana
 FROM ocena o
 JOIN zapis z     ON z.id_zapisu = o.id_zapisu
 JOIN uczen u     ON u.id_ucznia = z.id_ucznia
 JOIN przedmiot p ON p.id_przedmiotu = z.id_przedmiotu
 JOIN semestr s   ON s.id_semestru = z.id_semestru
-WHERE u.email = 'jan.kowalski@szkola-magii.test'
+WHERE u.email = 'harry.potter@szkola-magii.test'
 ORDER BY p.nazwa, o.data_wystawienia;
 
 PROMPT

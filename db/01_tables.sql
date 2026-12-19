@@ -71,11 +71,12 @@ CREATE TABLE przedmiot (
   kod             VARCHAR2(10)  NOT NULL,
   nazwa           VARCHAR2(100) NOT NULL,
   id_nauczyciela  NUMBER        NOT NULL,
-  rok_nauki_min   NUMBER(1)     DEFAULT 1 NOT NULL,
+  rok_nauki       NUMBER(1)     NOT NULL,
+  opis            VARCHAR2(255),
   CONSTRAINT pk_przedmiot            PRIMARY KEY (id_przedmiotu),
   CONSTRAINT uq_przedmiot_kod        UNIQUE (kod),
   CONSTRAINT fk_przedmiot_nauczyciel FOREIGN KEY (id_nauczyciela) REFERENCES nauczyciel (id_nauczyciela),
-  CONSTRAINT ck_przedmiot_rok        CHECK (rok_nauki_min BETWEEN 1 AND 7)
+  CONSTRAINT ck_przedmiot_rok        CHECK (rok_nauki BETWEEN 1 AND 7)
 );
 
 CREATE TABLE zapis (

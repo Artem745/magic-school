@@ -1,0 +1,949 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #101925;
+  color: #e8e9ef;
+  font-family: Georgia, serif;
+}
+
+.page {
+  overflow: hidden;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top, #26344a, #101925 55%);
+}
+
+/* HEADER */
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 25px 8%;
+  border-bottom: 1px solid #ffffff18;
+}
+
+.logo {
+  letter-spacing: 5px;
+  font-size: 20px;
+  color: #d5bd8a;
+}
+
+nav {
+  display: flex;
+  gap: 30px;
+}
+
+nav a {
+  color: #d5d8e0;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+nav a:hover {
+  color: #d5bd8a;
+}
+
+/* STARS */
+
+.stars {
+  position: absolute;
+  width: 100%;
+  top: 110px;
+  text-align: center;
+  color: #e6d6a9;
+  letter-spacing: 25px;
+  animation: sparkle 3s infinite alternate;
+}
+
+@keyframes sparkle {
+  from {
+    opacity: 0.3;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* HERO */
+
+.hero {
+  min-height: 520px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 50px;
+  padding: 70px 5%;
+}
+
+.hero-text {
+  text-align: center;
+  max-width: 500px;
+  animation: appear 1.5s ease;
+}
+
+.subtitle {
+  color: #c5ad7e;
+  letter-spacing: 5px;
+  font-size: 12px;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: 65px;
+  font-weight: normal;
+  color: #e7d6ad;
+  margin-bottom: 20px;
+}
+
+.hero-description {
+  color: #c4c9d3;
+  line-height: 1.8;
+  margin-bottom: 30px;
+}
+
+.button {
+  display: inline-block;
+  padding: 13px 30px;
+  border: 1px solid #c5ad7e;
+  color: #e7d6ad;
+  text-decoration: none;
+  transition: 0.4s;
+}
+
+.button:hover {
+  background: #c5ad7e;
+  color: #101925;
+}
+
+.side-image {
+  width: 220px;
+  height: 300px;
+  overflow: hidden;
+  border-radius: 8px;
+  animation: float 5s ease-in-out infinite;
+}
+
+.side-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.8;
+}
+
+.right {
+  animation-delay: 1s;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* HOUSES */
+
+.houses-section {
+  padding: 80px 8%;
+  text-align: center;
+}
+
+h2 {
+  font-size: 35px;
+  font-weight: normal;
+  color: #e7d6ad;
+  margin-bottom: 45px;
+}
+
+.house-container {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 25px;
+}
+
+.house-card {
+  background: #1b2737;
+  border: 1px solid #ffffff20;
+  border-radius: 8px;
+  overflow: hidden;
+  transition: 0.4s;
+  animation: appear 1s ease;
+}
+
+.house-card:hover {
+  transform: translateY(-12px) scale(1.03);
+  box-shadow: 0 10px 35px #00000070;
+}
+
+.house-image {
+  height: 240px;
+  overflow: hidden;
+}
+
+.house-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.5s;
+}
+
+.house-card:hover img {
+  transform: scale(1.1);
+}
+
+.house-info {
+  padding: 22px 10px;
+}
+
+.house-info h3 {
+  font-size: 23px;
+  margin-bottom: 12px;
+}
+
+.house-info p {
+  font-size: 14px;
+  color: #c3c8d1;
+}
+
+.red:hover {
+  box-shadow: 0 0 25px #9c3434;
+}
+
+.green:hover {
+  box-shadow: 0 0 25px #34704e;
+}
+
+.blue:hover {
+  box-shadow: 0 0 25px #426c9c;
+}
+
+.yellow:hover {
+  box-shadow: 0 0 25px #b99b42;
+}
+
+/* ABOUT */
+
+.about {
+  text-align: center;
+  padding: 70px 15%;
+  line-height: 1.8;
+  color: #c4c9d3;
+}
+
+.about h2 {
+  margin-bottom: 20px;
+}
+
+/* FOOTER */
+
+footer {
+  text-align: center;
+  padding: 25px;
+  color: #b9a77f;
+  border-top: 1px solid #ffffff18;
+  letter-spacing: 4px;
+  font-size: 12px;
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+  .house-container {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .side-image {
+    display: none;
+  }
+
+  .hero h1 {
+    font-size: 45px;
+  }
+}
+
+@media (max-width: 550px) {
+  header {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  nav {
+    gap: 15px;
+    font-size: 13px;
+  }
+
+  .house-container {
+    grid-template-columns: 1fr;
+  }
+}
+.section-description {
+  color: #bfc6d1;
+  margin-top: -25px;
+  margin-bottom: 40px;
+}
+
+.house-symbol {
+  display: block;
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.qualities {
+  margin-top: 18px;
+  font-size: 12px;
+  color: #c5ad7e;
+  letter-spacing: 1px;
+  line-height: 1.8;
+}
+
+.house-card {
+  cursor: pointer;
+}
+
+.house-card:hover .house-symbol {
+  transform: scale(1.2);
+}
+
+.house-symbol {
+  transition: 0.4s;
+}
+/* SZCZEGÓŁY DOMÓW */
+
+.house-card {
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.house-card small {
+  display: block;
+  margin-top: 15px;
+  color: #d5bd8a;
+}
+
+.house-details {
+  padding: 30px 8%;
+}
+
+.detail-section {
+  display: flex;
+  align-items: center;
+  gap: 55px;
+  padding: 80px 0;
+  border-bottom: 1px solid #ffffff25;
+  scroll-margin-top: 30px;
+  animation: appear 1s ease;
+}
+
+.detail-image {
+  width: 40%;
+  height: 450px;
+  overflow: hidden;
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.detail-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: 0.5s;
+}
+
+.detail-image img:hover {
+  transform: scale(1.06);
+}
+
+.detail-text {
+  flex: 1;
+  line-height: 1.8;
+}
+
+.detail-text h2 {
+  font-size: 42px;
+  margin-bottom: 25px;
+}
+
+.detail-text h3 {
+  color: #d5bd8a;
+  margin-top: 18px;
+  font-size: 18px;
+}
+
+.detail-text p {
+  color: #c4c9d3;
+}
+
+.back-button {
+  display: inline-block;
+  margin-top: 30px;
+  color: #d5bd8a;
+  text-decoration: none;
+  border: 1px solid #d5bd8a;
+  padding: 10px 20px;
+  transition: 0.3s;
+}
+
+.back-button:hover {
+  background: #d5bd8a;
+  color: #101925;
+}
+
+.detail-section:target {
+  background: #ffffff08;
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+@media (max-width: 750px) {
+  .detail-section {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .detail-image {
+    width: 100%;
+    height: 300px;
+  }
+
+  .detail-text h2 {
+    font-size: 32px;
+  }
+}
+.house-logo {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 15px;
+  transition: transform 0.3s ease;
+}
+
+.house-card:hover .house-logo {
+  transform: scale(1.1);
+}
+.menu-container {
+  position: relative;
+}
+
+.menu-button {
+  background: transparent;
+  color: #f0dfb0;
+  border: 1px solid #b9a477;
+  padding: 10px 18px;
+  font-size: 16px;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.menu-button:hover {
+  background-color: #35445b;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 180px;
+  background-color: #1b293c;
+  border: 1px solid #b9a477;
+  display: flex;
+  flex-direction: column;
+  z-index: 100;
+}
+
+.dropdown-menu a {
+  padding: 13px 16px;
+  color: #f0dfb0;
+  text-decoration: none;
+  border-bottom: 1px solid #35445b;
+}
+
+.dropdown-menu a:hover {
+  background-color: #35445b;
+}
+/* STRONA UCZNIOW */
+
+.students-page {
+  min-height: 100vh;
+  padding: 60px 8%;
+  text-align: center;
+  background-color: #101b2b;
+  color: #f0dfb0;
+}
+
+.students-page h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.students-page > p {
+  color: #c5c5c5;
+  margin-bottom: 40px;
+  font-size: 18px;
+}
+
+.students-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.student-card {
+  width: 250px;
+  padding: 25px;
+  background-color: #1b293c;
+  border: 1px solid #b9a477;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.student-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 20px rgba(185, 164, 119, 0.2);
+}
+
+.student-card h2 {
+  color: #e8d5a5;
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.student-card p {
+  color: #d1d1d1;
+  margin: 10px 0;
+}
+.student-logo {
+  width: 70px;
+  height: 70px;
+  object-fit: contain;
+  margin-bottom: 15px;
+}
+.search-input {
+  width: 300px;
+  padding: 12px;
+  margin-bottom: 35px;
+  border: 1px solid #b9a477;
+  border-radius: 8px;
+  background-color: #1b293c;
+  color: white;
+  font-size: 16px;
+}
+
+.search-input::placeholder {
+  color: #aaa;
+}
+
+/* WYBOR DOMU */
+
+.house-filter {
+  width: 220px;
+  padding: 13px 15px;
+  margin: 0 0 35px 15px;
+  border: 1px solid #b9a477;
+  border-radius: 8px;
+  background-color: #1b293c;
+  color: #e8d5a5;
+  font-size: 15px;
+  cursor: pointer;
+  outline: none;
+}
+
+.house-filter:hover {
+  border-color: #e8d5a5;
+  background-color: #24354c;
+}
+
+.house-filter:focus {
+  border-color: #e8d5a5;
+  box-shadow: 0 0 8px rgba(185, 164, 119, 0.3);
+}
+
+.house-filter option {
+  background-color: #1b293c;
+  color: #e8d5a5;
+  padding: 10px;
+}
+
+/* STRONA PRZEDMIOTOW */
+
+.subjects-page {
+  min-height: 100vh;
+  padding: 60px 8%;
+  text-align: center;
+  background-color: #101b2b;
+  color: #f0dfb0;
+}
+
+.subjects-page h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.subjects-page > p {
+  color: #c5c5c5;
+  margin-bottom: 50px;
+  font-size: 18px;
+}
+
+/* LATA NAUKI */
+
+.years-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+  margin-top: 40px;
+}
+
+.year-card {
+  width: 240px;
+  min-height: 190px;
+  padding: 30px 20px;
+  background-color: #1b293c;
+  border: 1px solid #b9a477;
+  border-radius: 12px;
+  color: #e8d5a5;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.year-card:hover {
+  transform: translateY(-7px);
+  background-color: #24354c;
+  box-shadow: 0 5px 20px rgba(185, 164, 119, 0.2);
+}
+
+.year-card span {
+  font-size: 30px;
+}
+
+.year-card h2 {
+  font-size: 26px;
+  margin: 15px 0;
+}
+
+.year-card p {
+  color: #c5c5c5;
+}
+
+/* PRZEDMIOTY */
+
+.subjects-list {
+  margin-top: 40px;
+}
+
+.subjects-list > h2 {
+  font-size: 30px;
+  margin-bottom: 35px;
+}
+
+.subjects-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 25px;
+}
+
+.subject-card {
+  width: 260px;
+  min-height: 170px;
+  padding: 25px;
+  background-color: #1b293c;
+  border: 1px solid #b9a477;
+  border-radius: 10px;
+  color: #e8d5a5;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.subject-card:hover {
+  transform: translateY(-5px);
+  background-color: #24354c;
+}
+
+.subject-card h3 {
+  font-size: 20px;
+  margin: 15px 0;
+}
+
+.subject-card p {
+  color: #c5c5c5;
+}
+
+/* OPIS PRZEDMIOTU */
+
+.subject-description {
+  max-width: 650px;
+  margin: 50px auto;
+  padding: 45px;
+  background-color: #1b293c;
+  border: 1px solid #b9a477;
+  border-radius: 12px;
+}
+
+.subject-description span {
+  font-size: 35px;
+}
+
+.subject-description h2 {
+  font-size: 30px;
+  margin: 20px 0;
+}
+
+.subject-description p {
+  color: #d1d1d1;
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 30px;
+}
+
+/* PRZYCISK POWROTU */
+
+.subjects-page .back-button {
+  display: inline-block;
+  margin-top: 35px;
+  padding: 12px 22px;
+  background-color: #24354c;
+  border: 1px solid #b9a477;
+  border-radius: 7px;
+  color: #e8d5a5;
+  cursor: pointer;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.subjects-page .back-button:hover {
+  background-color: #344963;
+}
+/* STRONA OCEN */
+
+.grades-page {
+  min-height: 100vh;
+  padding: 60px 8%;
+  text-align: center;
+  background-color: #101b2b;
+  color: #f0dfb0;
+}
+
+.grades-page h1 {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.grades-page > p {
+  color: #c5c5c5;
+  font-size: 18px;
+  margin-bottom: 40px;
+}
+
+/* WYBOR UCZNIA */
+
+.grades-select {
+  margin: 30px auto;
+}
+
+.grades-select label {
+  display: block;
+  margin-bottom: 12px;
+  font-size: 18px;
+}
+
+.grades-select select {
+  width: 280px;
+  padding: 13px;
+  border: 1px solid #b9a477;
+  border-radius: 8px;
+  background-color: #1b293c;
+  color: #e8d5a5;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* INFORMACJE O UCZNIU */
+
+.grades-content {
+  max-width: 850px;
+  margin: 45px auto;
+  padding: 35px;
+  background-color: #1b293c;
+  border: 1px solid #b9a477;
+  border-radius: 12px;
+}
+
+.grades-content h2 {
+  font-size: 30px;
+  margin-bottom: 12px;
+}
+
+.grades-content > p {
+  color: #c5c5c5;
+  margin-bottom: 35px;
+}
+
+.grades-content h3 {
+  font-size: 23px;
+  margin-bottom: 25px;
+}
+
+/* TABELA OCEN */
+
+.grades-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.grades-table th {
+  padding: 16px;
+  background-color: #24354c;
+  color: #e8d5a5;
+  border-bottom: 1px solid #b9a477;
+}
+
+.grades-table td {
+  padding: 16px;
+  color: #d1d1d1;
+  border-bottom: 1px solid #39485b;
+}
+
+.grades-table tr:hover {
+  background-color: #24354c;
+}
+
+/* KOLORY OCEN */
+
+.grade {
+  display: inline-block;
+  width: 35px;
+  padding: 7px;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+.grade-6 {
+  background-color: #b9a477;
+  color: #172131;
+}
+
+.grade-5 {
+  background-color: #39845b;
+  color: white;
+}
+
+.grade-4 {
+  background-color: #397da5;
+  color: white;
+}
+
+.grade-3 {
+  background-color: #b49a43;
+  color: white;
+}
+
+.grade-2 {
+  background-color: #c46c39;
+  color: white;
+}
+
+/* SREDNIA OCEN */
+
+.average {
+  margin-top: 35px;
+  padding: 20px;
+  font-size: 21px;
+  color: #e8d5a5;
+  border-top: 1px solid #b9a477;
+}
+
+.average span {
+  font-size: 27px;
+  font-weight: bold;
+}
+
+/* POWROT */
+
+.grades-back {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 22px;
+  background-color: #24354c;
+  border: 1px solid #b9a477;
+  border-radius: 7px;
+  color: #e8d5a5;
+  text-decoration: none;
+}
+
+.grades-back:hover {
+  background-color: #344963;
+}
+
+/* WERSJA NA TELEFON */
+
+@media (max-width: 600px) {
+  .grades-page {
+    padding: 40px 5%;
+  }
+
+  .grades-page h1 {
+    font-size: 32px;
+  }
+
+  .grades-content {
+    padding: 15px;
+    overflow-x: auto;
+  }
+
+  .grades-table {
+    min-width: 450px;
+  }
+}
+
+/* PRZELACZNIK UZYTKOWNIKA */
+
+.user-switcher {
+  position: fixed;
+  top: 10px;
+  right: 10px;
+  z-index: 200;
+}
+
+.user-switcher select {
+  padding: 8px 10px;
+  background-color: #1b293c;
+  color: #e8d5a5;
+  border: 1px solid #b9a477;
+  border-radius: 6px;
+  font-family: inherit;
+}
+
+.grade-1 {
+  background-color: #a33a3a;
+  color: white;
+}

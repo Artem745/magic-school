@@ -31,7 +31,7 @@ VARIABLE v_id NUMBER
 
 PROMPT
 PROMPT Dodanie ucznia
-EXEC dodaj_ucznia('Kamil', 'Sikora', DATE '2014-04-04', 1, 'Wilcza Nora', 'kamil.sikora@szkola-magii.test', :v_id)
+EXEC dodaj_ucznia('Colin', 'Creevey', DATE '2012-05-06', 4, 'Gryffindor', 'colin.creevey@szkola-magii.test', :v_id)
 PRINT v_id
 
 SELECT u.id_ucznia, u.imie, u.nazwisko, d.nazwa AS dom
@@ -42,6 +42,6 @@ WHERE u.id_ucznia = :v_id;
 PROMPT
 PROMPT Bledy: nieistniejacy dom (ORA-20001) i powtorzony e-mail (ORA-20002)
 EXEC dodaj_ucznia('Test', 'Testowy', NULL, 1, 'Nie ma takiego', 'test@szkola-magii.test', :v_id)
-EXEC dodaj_ucznia('Kamil', 'Sikora', NULL, 1, 'Wilcza Nora', 'kamil.sikora@szkola-magii.test', :v_id)
+EXEC dodaj_ucznia('Colin', 'Creevey', NULL, 4, 'Gryffindor', 'colin.creevey@szkola-magii.test', :v_id)
 
 COMMIT;

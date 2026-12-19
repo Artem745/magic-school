@@ -1,122 +1,160 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import './App.css'
+import { useState } from "react";
+import { Routes, Route, Link } from "react-router-dom";
+import "./styles.css";
 
-function App() {
-  const [count, setCount] = useState(0)
+import hogwarts1 from "./assets/hogwarts1.jpg";
+import hogwarts2 from "./assets/hogwarts2.jpg";
+
+import { houses } from "./houses";
+import Students from "./pages/Students";
+import Teachers from "./pages/Teachers";
+import Subjects from "./pages/Subjects";
+import Grades from "./pages/Grades";
+import UserSwitcher from "./UserSwitcher";
+
+function Home() {
+  const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
+    <div className="page">
+      <div className="stars">✦　·　✧　　✦　·　✧　✦</div>
+
+      <header>
+        <div className="logo">HOGWARTS</div>
+
+        <nav>
+          <a href="#home">Strona główna</a>
+          <a href="#houses">Domy</a>
+          <a href="#about">O szkole</a>
+
+          <div className="menu-container">
+            <button className="menu-button" onClick={() => setMenuOpen(!menuOpen)}>
+              Dziennik ucznia ⌄
+            </button>
+
+            {menuOpen && (
+              <div className="dropdown-menu">
+                <Link to="/uczniowie" onClick={() => setMenuOpen(false)}>Uczniowie</Link>
+                <Link to="/nauczyciele" onClick={() => setMenuOpen(false)}>Nauczyciele</Link>
+                <Link to="/przedmioty" onClick={() => setMenuOpen(false)}>Przedmioty</Link>
+                <Link to="/oceny" onClick={() => setMenuOpen(false)}>Oceny</Link>
+              </div>
+            )}
+          </div>
+        </nav>
+      </header>
+
+      <main id="home">
+        {/* STRONA GŁÓWNA */}
+        <section className="hero">
+          <div className="side-image left">
+            <img src={hogwarts1} alt="Zamek Hogwart" />
+          </div>
+
+          <div className="hero-text">
+            <p className="subtitle">WITAJ W ŚWIECIE MAGII</p>
+            <h1>Szkoła Magii</h1>
+            <p className="hero-description">
+              Odkryj tajemnice Hogwartu i poznaj cztery magiczne domy.
+            </p>
+            <a href="#houses" className="button">Odkryj domy</a>
+          </div>
+
+          <div className="side-image right">
+            <img src={hogwarts2} alt="Hogwart" />
+          </div>
+        </section>
+
+        {/* CZTERY DOMY */}
+        <section className="houses-section" id="houses">
+          <p className="subtitle">HOGWARTS SCHOOL</p>
+          <h2>Cztery domy Hogwartu</h2>
+          <p className="section-description">
+            Każdy dom ma swoją historię, wartości i wyjątkowy charakter.
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
 
-      <div className="ticks"></div>
+          <div className="house-container">
+            {houses.map((house) => (
+              <a href={`#${house.id}`} className={`house-card ${house.color}`} key={house.id}>
+                <div className="house-image">
+                  <img src={house.image} alt={house.name} />
+                </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
+                <div className="house-info">
+                  <img src={house.logo} alt={`Herb ${house.name}`} className="house-logo" />
+                  <h3>{house.name}</h3>
+                  <p>{house.qualities}</p>
+                  <small>Dowiedz się więcej ↓</small>
+                </div>
               </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+        {/* SZCZEGÓŁY DOMÓW */}
+        <section className="house-details">
+          {houses.map((house) => (
+            <article className={`detail-section ${house.color}`} id={house.id} key={house.id}>
+              <div className="detail-image">
+                <img src={house.image} alt={house.name} />
+              </div>
+
+              <div className="detail-text">
+                <p className="subtitle">DOM HOGWARTU</p>
+                <img src={house.logo} alt={`Herb ${house.name}`} className="house-logo detail-logo" />
+                <h2>{house.name}</h2>
+
+                <h3>Historia domu</h3>
+                <p>{house.history}</p>
+
+                <h3>Założyciel</h3>
+                <p>{house.founder}</p>
+
+                <h3>Kolory domu</h3>
+                <p>{house.colors}</p>
+
+                <h3>Cechy uczniów</h3>
+                <p>{house.qualities}</p>
+
+                <h3>Znani uczniowie</h3>
+                <p>{house.students}</p>
+
+                <a href="#houses" className="back-button">↑ Powrót do domów</a>
+              </div>
+            </article>
+          ))}
+        </section>
+
+        {/* O SZKOLE */}
+        <section className="about" id="about">
+          <h2>Magia zaczyna się tutaj</h2>
+          <p>
+            Hogwart to wyjątkowa szkoła, w której młodzi czarodzieje
+            uczą się magii, poznają przyjaciół i odkrywają swoje talenty.
+          </p>
+        </section>
+      </main>
+
+      <footer>
+        <p>HOGWARTS • SZKOŁA MAGII</p>
+      </footer>
+    </div>
+  );
 }
 
-export default App
+function App() {
+  return (
+    <>
+      <UserSwitcher />
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/uczniowie" element={<Students />} />
+        <Route path="/nauczyciele" element={<Teachers />} />
+        <Route path="/przedmioty" element={<Subjects />} />
+        <Route path="/oceny" element={<Grades />} />
+      </Routes>
+    </>
+  );
+}
+
+export default App;

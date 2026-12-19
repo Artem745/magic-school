@@ -2,122 +2,244 @@ SET FEEDBACK OFF
 SET DEFINE OFF
 
 INSERT INTO nauczyciel (imie, nazwisko, email, tytul, data_zatrudnienia)
-VALUES ('Albertyna', 'Kruk', 'a.kruk@szkola-magii.test', 'prof.', DATE '1998-09-01');
+VALUES ('Albus', 'Dumbledore', 'a.dumbledore@szkola-magii.test', 'prof.', DATE '1956-09-01');
 INSERT INTO nauczyciel (imie, nazwisko, email, tytul, data_zatrudnienia)
-VALUES ('Bogumil', 'Smoczynski', 'b.smoczynski@szkola-magii.test', 'prof.', DATE '1995-09-01');
+VALUES ('Minerva', 'McGonagall', 'm.mcgonagall@szkola-magii.test', 'prof.', DATE '1956-09-01');
 INSERT INTO nauczyciel (imie, nazwisko, email, tytul, data_zatrudnienia)
-VALUES ('Celina', 'Wilk', 'c.wilk@szkola-magii.test', 'dr', DATE '1992-09-01');
+VALUES ('Severus', 'Snape', 's.snape@szkola-magii.test', 'prof.', DATE '1981-09-01');
 INSERT INTO nauczyciel (imie, nazwisko, email, tytul, data_zatrudnienia)
-VALUES ('Dobromir', 'Jelen', 'd.jelen@szkola-magii.test', 'mgr', DATE '1988-09-01');
+VALUES ('Filius', 'Flitwick', 'f.flitwick@szkola-magii.test', 'prof.', DATE '1960-09-01');
 INSERT INTO nauczyciel (imie, nazwisko, email, tytul, data_zatrudnienia)
-VALUES ('Eliza', 'Sowa', 'e.sowa@szkola-magii.test', 'dr', DATE '1994-09-01');
+VALUES ('Pomona', 'Sprout', 'p.sprout@szkola-magii.test', 'prof.', DATE '1962-09-01');
+INSERT INTO nauczyciel (imie, nazwisko, email, tytul, data_zatrudnienia)
+VALUES ('Rubeus', 'Hagrid', 'r.hagrid@szkola-magii.test', 'mgr', DATE '1993-09-01');
+INSERT INTO nauczyciel (imie, nazwisko, email, tytul, data_zatrudnienia)
+VALUES ('Sybilla', 'Trelawney', 's.trelawney@szkola-magii.test', 'prof.', DATE '1980-09-01');
+INSERT INTO nauczyciel (imie, nazwisko, email, tytul, data_zatrudnienia)
+VALUES ('Remus', 'Lupin', 'r.lupin@szkola-magii.test', 'mgr', DATE '1993-09-01');
+INSERT INTO nauczyciel (imie, nazwisko, email, tytul, data_zatrudnienia)
+VALUES ('Gilderoy', 'Lockhart', 'g.lockhart@szkola-magii.test', 'mgr', DATE '1992-09-01');
+INSERT INTO nauczyciel (imie, nazwisko, email, tytul, data_zatrudnienia)
+VALUES ('Horacy', 'Slughorn', 'h.slughorn@szkola-magii.test', 'prof.', DATE '1970-09-01');
+INSERT INTO nauczyciel (imie, nazwisko, email, tytul, data_zatrudnienia)
+VALUES ('Dolores', 'Umbridge', 'd.umbridge@szkola-magii.test', 'mgr', DATE '1995-09-01');
+INSERT INTO nauczyciel (imie, nazwisko, email, tytul, data_zatrudnienia)
+VALUES ('Cuthbert', 'Binns', 'c.binns@szkola-magii.test', 'prof.', DATE '1950-09-01');
 
 INSERT INTO dom (nazwa, herb, id_opiekuna, rok_zalozenia)
-VALUES ('Smocze Gniazdo', 'czerwony smok',
-        (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'b.smoczynski@szkola-magii.test'), 1650);
+VALUES ('Gryffindor', 'lew',
+        (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'm.mcgonagall@szkola-magii.test'), 993);
 INSERT INTO dom (nazwa, herb, id_opiekuna, rok_zalozenia)
-VALUES ('Sowia Wieza', 'srebrna sowa',
-        (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'e.sowa@szkola-magii.test'), 1650);
+VALUES ('Slytherin', 'waz',
+        (SELECT id_nauczyciela FROM nauczyciel WHERE email = 's.snape@szkola-magii.test'), 993);
 INSERT INTO dom (nazwa, herb, id_opiekuna, rok_zalozenia)
-VALUES ('Wilcza Nora', 'szary wilk',
-        (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'c.wilk@szkola-magii.test'), 1651);
+VALUES ('Ravenclaw', 'orzel',
+        (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'f.flitwick@szkola-magii.test'), 993);
 INSERT INTO dom (nazwa, herb, id_opiekuna, rok_zalozenia)
-VALUES ('Jelenia Dolina', 'zloty jelen',
-        (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'd.jelen@szkola-magii.test'), 1652);
+VALUES ('Hufflepuff', 'borsuk',
+        (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'p.sprout@szkola-magii.test'), 993);
 
 INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
-VALUES ('Jan', 'Kowalski', DATE '2014-03-12', 1, (SELECT id_domu FROM dom WHERE nazwa = 'Smocze Gniazdo'), 'jan.kowalski@szkola-magii.test');
+VALUES ('Harry', 'Potter', DATE '2011-06-08', 5, (SELECT id_domu FROM dom WHERE nazwa = 'Gryffindor'), 'harry.potter@szkola-magii.test');
 INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
-VALUES ('Anna', 'Nowak', DATE '2013-07-21', 2, (SELECT id_domu FROM dom WHERE nazwa = 'Smocze Gniazdo'), 'anna.nowak@szkola-magii.test');
+VALUES ('Hermiona', 'Granger', DATE '2011-11-15', 5, (SELECT id_domu FROM dom WHERE nazwa = 'Gryffindor'), 'hermiona.granger@szkola-magii.test');
 INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
-VALUES ('Piotr', 'Zielinski', DATE '2011-01-05', 4, (SELECT id_domu FROM dom WHERE nazwa = 'Smocze Gniazdo'), 'piotr.zielinski@szkola-magii.test');
+VALUES ('Ron', 'Weasley', DATE '2011-04-22', 5, (SELECT id_domu FROM dom WHERE nazwa = 'Gryffindor'), 'ron.weasley@szkola-magii.test');
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Ginny', 'Weasley', DATE '2012-09-02', 4, (SELECT id_domu FROM dom WHERE nazwa = 'Gryffindor'), 'ginny.weasley@szkola-magii.test');
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Neville', 'Longbottom', DATE '2011-02-09', 5, (SELECT id_domu FROM dom WHERE nazwa = 'Gryffindor'), 'neville.longbottom@szkola-magii.test');
 
 INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
-VALUES ('Maria', 'Wisniewska', DATE '2014-05-30', 1, (SELECT id_domu FROM dom WHERE nazwa = 'Sowia Wieza'), 'maria.wisniewska@szkola-magii.test');
+VALUES ('Draco', 'Malfoy', DATE '2011-07-16', 5, (SELECT id_domu FROM dom WHERE nazwa = 'Slytherin'), 'draco.malfoy@szkola-magii.test');
 INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
-VALUES ('Tomasz', 'Lewandowski', DATE '2012-11-11', 3, (SELECT id_domu FROM dom WHERE nazwa = 'Sowia Wieza'), 'tomasz.lewandowski@szkola-magii.test');
+VALUES ('Pansy', 'Parkinson', DATE '2011-12-23', 5, (SELECT id_domu FROM dom WHERE nazwa = 'Slytherin'), 'pansy.parkinson@szkola-magii.test');
 INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
-VALUES ('Zofia', 'Wojcik', DATE '2013-02-14', 2, (SELECT id_domu FROM dom WHERE nazwa = 'Sowia Wieza'), 'zofia.wojcik@szkola-magii.test');
+VALUES ('Blaise', 'Zabini', DATE '2011-05-03', 5, (SELECT id_domu FROM dom WHERE nazwa = 'Slytherin'), 'blaise.zabini@szkola-magii.test');
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Theodore', 'Nott', DATE '2011-10-10', 5, (SELECT id_domu FROM dom WHERE nazwa = 'Slytherin'), 'theodore.nott@szkola-magii.test');
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Tom', 'Riddle', DATE '2010-03-17', 6, (SELECT id_domu FROM dom WHERE nazwa = 'Slytherin'), 'tom.riddle@szkola-magii.test');
 
 INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
-VALUES ('Michal', 'Kaminski', DATE '2014-09-09', 1, (SELECT id_domu FROM dom WHERE nazwa = 'Wilcza Nora'), 'michal.kaminski@szkola-magii.test');
+VALUES ('Luna', 'Lovegood', DATE '2012-08-24', 4, (SELECT id_domu FROM dom WHERE nazwa = 'Ravenclaw'), 'luna.lovegood@szkola-magii.test');
 INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
-VALUES ('Julia', 'Kowalczyk', DATE '2011-06-18', 4, (SELECT id_domu FROM dom WHERE nazwa = 'Wilcza Nora'), 'julia.kowalczyk@szkola-magii.test');
+VALUES ('Cho', 'Chang', DATE '2011-01-04', 5, (SELECT id_domu FROM dom WHERE nazwa = 'Ravenclaw'), 'cho.chang@szkola-magii.test');
 INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
-VALUES ('Kacper', 'Zajac', DATE '2012-04-02', 3, (SELECT id_domu FROM dom WHERE nazwa = 'Wilcza Nora'), 'kacper.zajac@szkola-magii.test');
+VALUES ('Padma', 'Patil', DATE '2011-06-11', 5, (SELECT id_domu FROM dom WHERE nazwa = 'Ravenclaw'), 'padma.patil@szkola-magii.test');
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Michael', 'Corner', DATE '2011-11-18', 5, (SELECT id_domu FROM dom WHERE nazwa = 'Ravenclaw'), 'michael.corner@szkola-magii.test');
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Terry', 'Boot', DATE '2011-04-25', 5, (SELECT id_domu FROM dom WHERE nazwa = 'Ravenclaw'), 'terry.boot@szkola-magii.test');
 
 INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
-VALUES ('Natalia', 'Krol', DATE '2013-10-27', 2, (SELECT id_domu FROM dom WHERE nazwa = 'Jelenia Dolina'), 'natalia.krol@szkola-magii.test');
+VALUES ('Cedric', 'Diggory', DATE '2010-09-05', 6, (SELECT id_domu FROM dom WHERE nazwa = 'Hufflepuff'), 'cedric.diggory@szkola-magii.test');
 INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
-VALUES ('Adam', 'Mazur', DATE '2014-12-03', 1, (SELECT id_domu FROM dom WHERE nazwa = 'Jelenia Dolina'), 'adam.mazur@szkola-magii.test');
+VALUES ('Newt', 'Scamander', DATE '2010-02-12', 6, (SELECT id_domu FROM dom WHERE nazwa = 'Hufflepuff'), 'newt.scamander@szkola-magii.test');
 INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
-VALUES ('Ola', 'Pawlak', DATE '2012-08-08', 3, (SELECT id_domu FROM dom WHERE nazwa = 'Jelenia Dolina'), 'ola.pawlak@szkola-magii.test');
+VALUES ('Nymphadora', 'Tonks', DATE '2009-07-19', 7, (SELECT id_domu FROM dom WHERE nazwa = 'Hufflepuff'), 'nymphadora.tonks@szkola-magii.test');
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Ernie', 'Macmillan', DATE '2011-12-26', 5, (SELECT id_domu FROM dom WHERE nazwa = 'Hufflepuff'), 'ernie.macmillan@szkola-magii.test');
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Hannah', 'Abbott', DATE '2011-05-06', 5, (SELECT id_domu FROM dom WHERE nazwa = 'Hufflepuff'), 'hannah.abbott@szkola-magii.test');
+
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Dennis', 'Creevey', DATE '2015-10-13', 1, (SELECT id_domu FROM dom WHERE nazwa = 'Gryffindor'), 'dennis.creevey@szkola-magii.test');
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Lavender', 'Brown', DATE '2014-03-20', 2, (SELECT id_domu FROM dom WHERE nazwa = 'Gryffindor'), 'lavender.brown@szkola-magii.test');
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Seamus', 'Finnigan', DATE '2013-08-27', 3, (SELECT id_domu FROM dom WHERE nazwa = 'Gryffindor'), 'seamus.finnigan@szkola-magii.test');
+
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Gregory', 'Goyle', DATE '2015-01-07', 1, (SELECT id_domu FROM dom WHERE nazwa = 'Slytherin'), 'gregory.goyle@szkola-magii.test');
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Vincent', 'Crabbe', DATE '2014-06-14', 2, (SELECT id_domu FROM dom WHERE nazwa = 'Slytherin'), 'vincent.crabbe@szkola-magii.test');
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Millicent', 'Bulstrode', DATE '2013-11-21', 3, (SELECT id_domu FROM dom WHERE nazwa = 'Slytherin'), 'millicent.bulstrode@szkola-magii.test');
+
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Lisa', 'Turpin', DATE '2015-04-01', 1, (SELECT id_domu FROM dom WHERE nazwa = 'Ravenclaw'), 'lisa.turpin@szkola-magii.test');
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Anthony', 'Goldstein', DATE '2014-09-08', 2, (SELECT id_domu FROM dom WHERE nazwa = 'Ravenclaw'), 'anthony.goldstein@szkola-magii.test');
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Marietta', 'Edgecombe', DATE '2013-02-15', 3, (SELECT id_domu FROM dom WHERE nazwa = 'Ravenclaw'), 'marietta.edgecombe@szkola-magii.test');
+
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Susan', 'Bones', DATE '2015-07-22', 1, (SELECT id_domu FROM dom WHERE nazwa = 'Hufflepuff'), 'susan.bones@szkola-magii.test');
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Justin', 'Finch-Fletchley', DATE '2014-12-02', 2, (SELECT id_domu FROM dom WHERE nazwa = 'Hufflepuff'), 'justin.finch-fletchley@szkola-magii.test');
+INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
+VALUES ('Zacharias', 'Smith', DATE '2013-05-09', 3, (SELECT id_domu FROM dom WHERE nazwa = 'Hufflepuff'), 'zacharias.smith@szkola-magii.test');
 
 INSERT INTO semestr (nazwa, data_od, data_do, status)
 VALUES ('Lato 2026', DATE '2026-02-15', DATE '2026-06-30', 'ZAMKNIETY');
 INSERT INTO semestr (nazwa, data_od, data_do, status)
 VALUES ('Zima 2026/27', DATE '2026-10-01', DATE '2027-02-14', 'OTWARTY');
 
-INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki_min)
-VALUES ('ZAK101', 'Zaklecia', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'a.kruk@szkola-magii.test'), 1);
-INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki_min)
-VALUES ('ELI101', 'Eliksiry', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'b.smoczynski@szkola-magii.test'), 1);
-INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki_min)
-VALUES ('ZIE101', 'Zielarstwo', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'd.jelen@szkola-magii.test'), 1);
-INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki_min)
-VALUES ('OPC201', 'Obrona przed czarna magia', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'c.wilk@szkola-magii.test'), 2);
-INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki_min)
-VALUES ('TRA301', 'Transmutacja', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'e.sowa@szkola-magii.test'), 3);
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('ZAK101', 'Zaklecia podstawowe', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'f.flitwick@szkola-magii.test'), 1,
+        'Nauka podstawowych zaklec i prawidlowego uzywania rozdzki.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('ELI101', 'Eliksiry', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 's.snape@szkola-magii.test'), 1,
+        'Poznawanie skladnikow i przygotowywanie prostych eliksirow.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('HIS101', 'Historia magii', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'c.binns@szkola-magii.test'), 1,
+        'Najwazniejsze wydarzenia z historii swiata czarodziejow.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('TRA201', 'Transmutacja', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'm.mcgonagall@szkola-magii.test'), 2,
+        'Podstawy zmiany jednych przedmiotow w inne.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('ZIE201', 'Zielarstwo', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'p.sprout@szkola-magii.test'), 2,
+        'Nauka o magicznych roslinach i ich wlasciwosciach.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('AST201', 'Astronomia', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'a.dumbledore@szkola-magii.test'), 2,
+        'Obserwacja gwiazd, planet i innych cial niebieskich.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('OMS301', 'Opieka nad magicznymi stworzeniami', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'r.hagrid@szkola-magii.test'), 3,
+        'Poznawanie magicznych zwierzat i zasad opieki nad nimi.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('WRO301', 'Wrozbiarstwo', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 's.trelawney@szkola-magii.test'), 3,
+        'Poznawanie metod przepowiadania przyszlosci.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('RUN301', 'Starozytne runy', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'a.dumbledore@szkola-magii.test'), 3,
+        'Nauka odczytywania i rozumienia starozytnych symboli.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('OPC401', 'Obrona podstawowa', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'g.lockhart@szkola-magii.test'), 4,
+        'Podstawy obrony przed niebezpiecznymi stworzeniami i zakleciami.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('ZAK401', 'Zaklecia bojowe', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'f.flitwick@szkola-magii.test'), 4,
+        'Zaklecia ataku i obrony stosowane w pojedynkach.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('ELI401', 'Eliksiry zaawansowane', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'h.slughorn@szkola-magii.test'), 4,
+        'Przygotowywanie bardziej skomplikowanych eliksirow.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('OPC501', 'Obrona przed czarna magia', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'd.umbridge@szkola-magii.test'), 5,
+        'Przygotowanie do egzaminu OWUTEM z obrony.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('TRA501', 'Transmutacja zaawansowana', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'm.mcgonagall@szkola-magii.test'), 5,
+        'Trudniejsze przemiany i cwiczenia praktyczne.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('ELI501', 'Eliksiry lecznicze', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 's.snape@szkola-magii.test'), 5,
+        'Receptury eliksirow leczniczych i technik ich przygotowania.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('OPC601', 'Obrona praktyczna', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'r.lupin@szkola-magii.test'), 6,
+        'Cwiczenia obronne i poznawanie trudniejszych zaklec.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('ZIE601', 'Zielarstwo magiczne', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'p.sprout@szkola-magii.test'), 6,
+        'Poznawanie rzadkich gatunkow magicznych roslin.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('ZAK601', 'Zaklecia zaawansowane', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'f.flitwick@szkola-magii.test'), 6,
+        'Poznawanie specjalistycznych zaklec.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('MOC701', 'Magia ochronna', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'a.dumbledore@szkola-magii.test'), 7,
+        'Przygotowanie do egzaminow koncowych i praktyczne cwiczenia ochronne.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('ALC701', 'Alchemia', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'h.slughorn@szkola-magii.test'), 7,
+        'Przemiany substancji i poszukiwanie magicznych esencji.');
+INSERT INTO przedmiot (kod, nazwa, id_nauczyciela, rok_nauki, opis)
+VALUES ('HIS701', 'Historia magii nowozytnej', (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'c.binns@szkola-magii.test'), 7,
+        'Najnowsze wydarzenia z historii czarodziejow.');
 
 INSERT INTO ewidencja (kategoria, poziom_dostepu, opis)
-VALUES ('Uroki', 'PODSTAWOWY', 'Proste zaklecia codziennego uzytku');
+VALUES ('Uroki', 'PODSTAWOWY', 'Proste zaklecia codziennego uzywania');
 INSERT INTO ewidencja (kategoria, poziom_dostepu, opis)
 VALUES ('Transmutacje', 'ZAAWANSOWANY', 'Zmiana ksztaltu i materii');
 INSERT INTO ewidencja (kategoria, poziom_dostepu, opis)
 VALUES ('Klatwy', 'ZAKAZANY', 'Tylko do nauki obrony, pod nadzorem nauczyciela');
 
 INSERT INTO zaklecie (nazwa, inkantacja, poziom_trudnosci, id_ewidencji, id_przedmiotu)
-VALUES ('Swiatlo', 'Lucerna', 1,
+VALUES ('Lumos', 'Lumos', 1,
         (SELECT id_ewidencji FROM ewidencja WHERE kategoria = 'Uroki'),
         (SELECT id_przedmiotu FROM przedmiot WHERE kod = 'ZAK101'));
 INSERT INTO zaklecie (nazwa, inkantacja, poziom_trudnosci, id_ewidencji, id_przedmiotu)
-VALUES ('Lewitacja', 'Levitas', 2,
+VALUES ('Wingardium Leviosa', 'Wingardium Leviosa', 2,
         (SELECT id_ewidencji FROM ewidencja WHERE kategoria = 'Uroki'),
         (SELECT id_przedmiotu FROM przedmiot WHERE kod = 'ZAK101'));
 INSERT INTO zaklecie (nazwa, inkantacja, poziom_trudnosci, id_ewidencji, id_przedmiotu)
-VALUES ('Tarcza', 'Scutum', 4,
+VALUES ('Protego', 'Protego', 4,
         (SELECT id_ewidencji FROM ewidencja WHERE kategoria = 'Uroki'),
-        (SELECT id_przedmiotu FROM przedmiot WHERE kod = 'OPC201'));
+        (SELECT id_przedmiotu FROM przedmiot WHERE kod = 'ZAK401'));
 INSERT INTO zaklecie (nazwa, inkantacja, poziom_trudnosci, id_ewidencji, id_przedmiotu)
-VALUES ('Przemiana kubka w zabe', 'Mutatio', 5,
+VALUES ('Expelliarmus', 'Expelliarmus', 4,
+        (SELECT id_ewidencji FROM ewidencja WHERE kategoria = 'Uroki'),
+        (SELECT id_przedmiotu FROM przedmiot WHERE kod = 'ZAK401'));
+INSERT INTO zaklecie (nazwa, inkantacja, poziom_trudnosci, id_ewidencji, id_przedmiotu)
+VALUES ('Riddikulus', 'Riddikulus', 5,
+        (SELECT id_ewidencji FROM ewidencja WHERE kategoria = 'Uroki'),
+        (SELECT id_przedmiotu FROM przedmiot WHERE kod = 'OPC601'));
+INSERT INTO zaklecie (nazwa, inkantacja, poziom_trudnosci, id_ewidencji, id_przedmiotu)
+VALUES ('Expecto Patronum', 'Expecto Patronum', 8,
+        (SELECT id_ewidencji FROM ewidencja WHERE kategoria = 'Uroki'),
+        (SELECT id_przedmiotu FROM przedmiot WHERE kod = 'OPC601'));
+INSERT INTO zaklecie (nazwa, inkantacja, poziom_trudnosci, id_ewidencji, id_przedmiotu)
+VALUES ('Vera Verto', 'Vera Verto', 5,
         (SELECT id_ewidencji FROM ewidencja WHERE kategoria = 'Transmutacje'),
-        (SELECT id_przedmiotu FROM przedmiot WHERE kod = 'TRA301'));
+        (SELECT id_przedmiotu FROM przedmiot WHERE kod = 'TRA501'));
 INSERT INTO zaklecie (nazwa, inkantacja, poziom_trudnosci, id_ewidencji, id_przedmiotu)
-VALUES ('Klatwa splatania', 'Nexus', 6,
+VALUES ('Petrificus Totalus', 'Petrificus Totalus', 6,
         (SELECT id_ewidencji FROM ewidencja WHERE kategoria = 'Klatwy'),
-        (SELECT id_przedmiotu FROM przedmiot WHERE kod = 'OPC201'));
-
+        (SELECT id_przedmiotu FROM przedmiot WHERE kod = 'OPC501'));
 INSERT INTO zaklecie (nazwa, inkantacja, poziom_trudnosci, id_zaklecia_bazowego, id_ewidencji, id_przedmiotu)
-VALUES ('Wielkie swiatlo', 'Lucerna Magna', 3,
-        (SELECT id_zaklecia FROM zaklecie WHERE nazwa = 'Swiatlo'),
+VALUES ('Lumos Maxima', 'Lumos Maxima', 3,
+        (SELECT id_zaklecia FROM zaklecie WHERE nazwa = 'Lumos'),
         (SELECT id_ewidencji FROM ewidencja WHERE kategoria = 'Uroki'),
         (SELECT id_przedmiotu FROM przedmiot WHERE kod = 'ZAK101'));
 INSERT INTO zaklecie (nazwa, inkantacja, poziom_trudnosci, id_zaklecia_bazowego, id_ewidencji, id_przedmiotu)
-VALUES ('Wzmocniona tarcza', 'Scutum Maximum', 7,
-        (SELECT id_zaklecia FROM zaklecie WHERE nazwa = 'Tarcza'),
+VALUES ('Protego Maxima', 'Protego Maxima', 7,
+        (SELECT id_zaklecia FROM zaklecie WHERE nazwa = 'Protego'),
         (SELECT id_ewidencji FROM ewidencja WHERE kategoria = 'Uroki'),
-        (SELECT id_przedmiotu FROM przedmiot WHERE kod = 'OPC201'));
+        (SELECT id_przedmiotu FROM przedmiot WHERE kod = 'ZAK601'));
 
 INSERT INTO zapis (id_ucznia, id_przedmiotu, id_semestru, data_zapisu)
 SELECT u.id_ucznia, p.id_przedmiotu, s.id_semestru, s.data_od
 FROM uczen u
-JOIN przedmiot p ON p.rok_nauki_min <= u.rok_nauki
+JOIN przedmiot p ON p.rok_nauki = u.rok_nauki
 JOIN semestr s   ON s.nazwa = 'Zima 2026/27';
 
 INSERT INTO zapis (id_ucznia, id_przedmiotu, id_semestru, data_zapisu)
 SELECT u.id_ucznia, p.id_przedmiotu, s.id_semestru, s.data_od
 FROM uczen u
-JOIN przedmiot p ON p.rok_nauki_min <= u.rok_nauki - 1
+JOIN przedmiot p ON p.rok_nauki = u.rok_nauki - 1
 JOIN semestr s   ON s.nazwa = 'Lato 2026'
 WHERE u.rok_nauki >= 2;
 
@@ -133,15 +255,15 @@ CROSS JOIN (SELECT LEVEL AS nr FROM dual CONNECT BY LEVEL <= 3) n;
 
 INSERT INTO ocena (id_zapisu, id_zaklecia, wartosc, waga, opis, data_wystawienia)
 SELECT z.id_zapisu,
-       (SELECT id_zaklecia FROM zaklecie WHERE nazwa = 'Lewitacja'),
+       (SELECT id_zaklecia FROM zaklecie WHERE nazwa = 'Petrificus Totalus'),
        MOD(z.id_ucznia, 5) + 2,
        2,
-       'Pokaz zaklecia: Lewitacja',
+       'Pokaz zaklecia: Petrificus Totalus',
        DATE '2026-11-20'
 FROM zapis z
 JOIN przedmiot p ON p.id_przedmiotu = z.id_przedmiotu
 JOIN semestr s   ON s.id_semestru = z.id_semestru
-WHERE p.kod = 'ZAK101'
+WHERE p.kod = 'OPC501'
   AND s.nazwa = 'Zima 2026/27';
 
 UPDATE ocena SET anulowana = 'T'
