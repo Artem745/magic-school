@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import { api, getUser } from "./api";
 
-// Wybor uzytkownika bez hasla. Po zmianie odswiezamy strone, zeby wszystko
-// zaladowalo sie od nowa dla nowego uzytkownika.
 function UserSwitcher() {
   const [users, setUsers] = useState([]);
   const user = getUser();

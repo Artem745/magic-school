@@ -10,6 +10,8 @@ import Students from "./pages/Students";
 import Teachers from "./pages/Teachers";
 import Subjects from "./pages/Subjects";
 import Grades from "./pages/Grades";
+import Spells from "./pages/Spells";
+import HouseReport from "./pages/HouseReport";
 import UserSwitcher from "./UserSwitcher";
 
 function Home() {
@@ -38,6 +40,8 @@ function Home() {
                 <Link to="/nauczyciele" onClick={() => setMenuOpen(false)}>Nauczyciele</Link>
                 <Link to="/przedmioty" onClick={() => setMenuOpen(false)}>Przedmioty</Link>
                 <Link to="/oceny" onClick={() => setMenuOpen(false)}>Oceny</Link>
+                <Link to="/zaklecia" onClick={() => setMenuOpen(false)}>Zaklęcia</Link>
+                <Link to="/raport-domu" onClick={() => setMenuOpen(false)}>Raport domu</Link>
               </div>
             )}
           </div>
@@ -152,6 +156,8 @@ function App() {
         <Route path="/nauczyciele" element={<Teachers />} />
         <Route path="/przedmioty" element={<Subjects />} />
         <Route path="/oceny" element={<Grades />} />
+        <Route path="/zaklecia" element={<Spells />} />
+        <Route path="/raport-domu" element={<HouseReport />} />
       </Routes>
     </>
   );

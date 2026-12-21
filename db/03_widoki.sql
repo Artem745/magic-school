@@ -13,7 +13,7 @@ SELECT u.id_ucznia AS id, u.imie, u.nazwisko, u.rok_nauki,
 FROM uczen u
 JOIN dom d ON d.id_domu = u.id_domu;
 
--- oceny (bez anulowanych), id_nauczyciela do filtrowania "tylko moje przedmioty"
+-- oceny (bez anulowanych), id_nauczyciela do filtrowania
 CREATE OR REPLACE VIEW v_oceny AS
 SELECT o.id_oceny AS id, z.id_ucznia, p.id_nauczyciela,
        p.nazwa AS przedmiot, s.nazwa AS semestr,
@@ -34,12 +34,12 @@ JOIN semestr s   ON s.id_semestru = z.id_semestru;
 
 -- przedmioty z nauczycielem
 CREATE OR REPLACE VIEW v_przedmioty AS
-SELECT p.id_przedmiotu AS id, p.kod, p.nazwa, p.rok_nauki, p.opis,
+SELECT p.id_przedmiotu AS id, p.kod, p.nazwa, p.rok_nauki, p.opis, p.id_nauczyciela,
        TRIM(n.tytul || ' ' || n.imie || ' ' || n.nazwisko) AS nauczyciel
 FROM przedmiot p
 JOIN nauczyciel n ON n.id_nauczyciela = p.id_nauczyciela;
 
--- nauczyciele: ich przedmioty i dom, ktorego sa opiekunami
+-- nauczyciele(przedmioty i dom, ktorego sa opiekunami)
 CREATE OR REPLACE VIEW v_nauczyciele AS
 SELECT n.id_nauczyciela AS id, n.imie, n.nazwisko, n.tytul,
        d.nazwa AS opiekun_domu,
@@ -49,6 +49,28 @@ SELECT n.id_nauczyciela AS id, n.imie, n.nazwisko, n.tytul,
 FROM nauczyciel n
 LEFT JOIN dom d ON d.id_opiekuna = n.id_nauczyciela;
 
+-- zapisy ucznia na przedmioty (formularz wystawiania ocen)
+CREATE OR REPLACE VIEW v_zapisy AS
+SELECT z.id_zapisu AS id, z.id_ucznia, p.id_nauczyciela, p.id_przedmiotu,
+       p.nazwa AS przedmiot, s.nazwa AS semestr, s.status AS status_semestru
+FROM zapis z
+JOIN przedmiot p ON p.id_przedmiotu = z.id_przedmiotu
+JOIN semestr s   ON s.id_semestru = z.id_semestru;
+
+-- zaklecia z zakleciem bazowym, kategoria i przedmiotem
+CREATE OR REPLACE VIEW v_zaklecia AS
+SELECT z.id_zaklecia AS id, z.nazwa, z.inkantacja, z.poziom_trudnosci,
+       b.nazwa AS bazowe, e.kategoria,
+       p.id_przedmiotu, p.nazwa AS przedmiot, p.id_nauczyciela
+FROM zaklecie z
+LEFT JOIN zaklecie b ON b.id_zaklecia = z.id_zaklecia_bazowego
+JOIN ewidencja e     ON e.id_ewidencji = z.id_ewidencji
+JOIN przedmiot p     ON p.id_przedmiotu = z.id_przedmiotu;
+
+-- kategorie zaklec (lista do formularza)
+CREATE OR REPLACE VIEW v_kategorie AS
+SELECT id_ewidencji AS id, kategoria FROM ewidencja;
+
 PROMPT
 PROMPT Sprawdzenie widokow
 SELECT * FROM v_uzytkownicy FETCH FIRST 5 ROWS ONLY;
@@ -57,3 +79,6 @@ SELECT * FROM v_oceny       FETCH FIRST 5 ROWS ONLY;
 SELECT * FROM v_srednie     FETCH FIRST 5 ROWS ONLY;
 SELECT * FROM v_przedmioty  FETCH FIRST 5 ROWS ONLY;
 SELECT * FROM v_nauczyciele FETCH FIRST 5 ROWS ONLY;
+SELECT * FROM v_zapisy      FETCH FIRST 5 ROWS ONLY;
+SELECT * FROM v_zaklecia    FETCH FIRST 5 ROWS ONLY;
+SELECT * FROM v_kategorie;

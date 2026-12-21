@@ -8,7 +8,6 @@ import slytherinLogo from "./assets/slytherinLogo.jpg";
 import ravenclawLogo from "./assets/ravenclawLogo.jpg";
 import hufflepuffLogo from "./assets/hufflepuffLogo.jpg";
 
-// nazwy domow takie jak w bazie -> logo (uzywane na stronach Uczniowie i Nauczyciele)
 export const houseLogos = {
   Gryffindor: gryffindorLogo,
   Slytherin: slytherinLogo,

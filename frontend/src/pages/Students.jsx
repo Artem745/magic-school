@@ -5,19 +5,47 @@ import { houseLogos } from "../houses";
 // lista domow do filtra: Gryffindor, Slytherin, Ravenclaw, Hufflepuff
 const houses = Object.keys(houseLogos);
 
+const pusty = { imie: "", nazwisko: "", data_urodzenia: "", rok_nauki: 1, dom: houses[0], email: "" };
+
 function Students() {
+  const user = getUser();
   const [students, setStudents] = useState([]);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
   const [selectedHouse, setSelectedHouse] = useState("Wszystkie");
+  const [form, setForm] = useState(pusty);
+  const [komunikat, setKomunikat] = useState("");
+
+  function load() {
+    api("/uczniowie").then(setStudents).catch((e) => setError(e.message));
+  }
 
   useEffect(() => {
-    if (!getUser()) {
+    if (!user) {
       setError("Wybierz użytkownika w prawym górnym rogu.");
       return;
     }
-    api("/uczniowie").then(setStudents).catch((e) => setError(e.message));
+    load();
   }, []);
+
+  function zmien(e) {
+    setForm({ ...form, [e.target.name]: e.target.value });
+  }
+
+  function dodaj(e) {
+    e.preventDefault();
+    api("/uczniowie", {
+      ...form,
+      rok_nauki: Number(form.rok_nauki),
+      data_urodzenia: form.data_urodzenia || null
+    })
+      .then(() => {
+        setKomunikat("Dodano ucznia.");
+        setForm(pusty);
+        load();
+      })
+      .catch((err) => setKomunikat(err.message));
+  }
 
   const filtered = students.filter(
     (s) =>
@@ -29,6 +57,30 @@ function Students() {
     <div className="students-page">
       <h1>Uczniowie Hogwartu</h1>
       <p>Lista uczniów naszej magicznej szkoły</p>
+
+      {user?.rola === "nauczyciel" && (
+        <form className="form-box" onSubmit={dodaj}>
+          <h3>Dodaj ucznia</h3>
+          <div className="form-grid">
+            <input name="imie" placeholder="Imię" value={form.imie} onChange={zmien} required />
+            <input name="nazwisko" placeholder="Nazwisko" value={form.nazwisko} onChange={zmien} required />
+            <input name="email" type="email" placeholder="E-mail" value={form.email} onChange={zmien} required />
+            <input name="data_urodzenia" type="date" value={form.data_urodzenia} onChange={zmien} />
+            <select name="rok_nauki" value={form.rok_nauki} onChange={zmien}>
+              {[1, 2, 3, 4, 5, 6, 7].map((r) => (
+                <option key={r} value={r}>{r} rok</option>
+              ))}
+            </select>
+            <select name="dom" value={form.dom} onChange={zmien}>
+              {houses.map((h) => (
+                <option key={h} value={h}>{h}</option>
+              ))}
+            </select>
+          </div>
+          <button className="form-button" type="submit">Dodaj</button>
+          {komunikat && <p className="form-msg">{komunikat}</p>}
+        </form>
+      )}
 
       <input
         type="text"

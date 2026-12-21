@@ -947,3 +947,62 @@ footer {
   background-color: #a33a3a;
   color: white;
 }
+
+/* FORMULARZE (dodawanie ucznia, ocen, zaklec) */
+
+.form-box {
+  max-width: 760px;
+  margin: 0 auto 40px;
+  padding: 25px;
+  background-color: #1b293c;
+  border: 1px solid #b9a477;
+  border-radius: 10px;
+}
+
+.form-box h3 {
+  color: #e8d5a5;
+  margin-bottom: 18px;
+}
+
+.form-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+}
+
+.form-grid input,
+.form-grid select {
+  padding: 10px;
+  background-color: #101b2b;
+  color: #e8d5a5;
+  border: 1px solid #b9a477;
+  border-radius: 6px;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.form-grid input::placeholder {
+  color: #aaa;
+}
+
+.form-button {
+  margin-top: 18px;
+  padding: 11px 26px;
+  background-color: #24354c;
+  color: #e8d5a5;
+  border: 1px solid #b9a477;
+  border-radius: 7px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 15px;
+}
+
+.form-button:hover {
+  background-color: #344963;
+}
+
+.form-msg {
+  margin-top: 14px;
+  color: #e8d5a5;
+}
