@@ -116,7 +116,6 @@ CREATE OR REPLACE PACKAGE BODY pkg_szkola AS
     p_powod           IN audyt_ocen.powod%TYPE,
     p_id_nauczyciela  IN nauczyciel.id_nauczyciela%TYPE
   ) IS
-    v_id_zapisu       ocena.id_zapisu%TYPE;
     v_id_nauczyciela  przedmiot.id_nauczyciela%TYPE;
   BEGIN
     IF TRIM(p_powod) IS NULL THEN
@@ -124,7 +123,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_szkola AS
     END IF;
 
     BEGIN
-      SELECT o.id_zapisu, p.id_nauczyciela INTO v_id_zapisu, v_id_nauczyciela
+      SELECT p.id_nauczyciela INTO v_id_nauczyciela
       FROM ocena o
       JOIN zapis z     ON z.id_zapisu = o.id_zapisu
       JOIN przedmiot p ON p.id_przedmiotu = z.id_przedmiotu
@@ -144,8 +143,6 @@ CREATE OR REPLACE PACKAGE BODY pkg_szkola AS
         anulowana = NVL(p_anulowana, anulowana)
     WHERE id_oceny = p_id_oceny;
     g_powod := NULL;
-
-    przelicz_srednie(v_id_zapisu);
   EXCEPTION
     WHEN OTHERS THEN
       g_powod := NULL;

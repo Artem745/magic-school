@@ -99,8 +99,6 @@ BEGIN
   INSERT INTO ocena (id_zapisu, id_zaklecia, wartosc, waga, opis)
   VALUES (p_id_zapisu, p_id_zaklecia, p_wartosc, p_waga, p_opis)
   RETURNING id_oceny INTO p_id_oceny;
-
-  przelicz_srednie(p_id_zapisu);
 END wystaw_ocene;
 /
 
