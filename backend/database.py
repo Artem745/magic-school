@@ -12,9 +12,9 @@ def open_pool():
     """Pula polaczen - tworzona raz, przy starcie aplikacji."""
     global pool
     pool = oracledb.create_pool(
-        user=os.getenv("DB_USER"),
-        password=os.getenv("DB_PASSWORD"),
-        dsn=os.getenv("DB_DSN"),
+        user=os.getenv("ORACLE_USER"),
+        password=os.getenv("ORACLE_PASSWORD"),
+        dsn=os.getenv("ORACLE_DSN"),
         min=1,
         max=5,
     )
