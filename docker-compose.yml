@@ -1,0 +1,38 @@
+services:
+  db:
+    image: gvenzl/oracle-free:23-slim-faststart
+    environment:
+      ORACLE_PASSWORD: oracle
+      APP_USER: szkola
+      APP_USER_PASSWORD: szkola
+    ports:
+      - "1521:1521"
+    volumes:
+      - ./db:/sql:ro
+      - ./docker/init.sql:/container-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD", "healthcheck.sh"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  backend:
+    build: ./backend
+    environment:
+      DB_USER: szkola
+      DB_PASSWORD: szkola
+      DB_DSN: db:1521/FREEPDB1
+      SECRET_KEY: tylko-do-projektu-zmien-ten-dlugi-klucz-123456
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: on-failure
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend

@@ -1,0 +1,38 @@
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #f5f7f9; color: #444; }
+
+.uklad { display: flex; min-height: 100vh; }
+.menu { width: 240px; flex-shrink: 0; background: white; display: flex; flex-direction: column; box-shadow: 0 0 12px #0001; }
+.logo { padding: 28px 24px; font-size: 20px; font-weight: 600; color: #243a80; border-bottom: 1px solid #eee; }
+.menu a, .menu .wyloguj { padding: 13px 24px; color: #666; text-decoration: none; text-align: left; background: none; border: 0; border-radius: 0; font: inherit; margin: 0; }
+.menu a:hover, .menu .wyloguj:hover { background: #f0f4f8; }
+.menu a.active { color: #243a80; font-weight: 600; border-left: 4px solid #007da5; padding-left: 20px; }
+
+.prawa { flex: 1; min-width: 0; }
+header { background: white; padding: 22px 40px; display: flex; gap: 24px; color: #243a80; }
+main { padding: 24px 40px; }
+h1 { color: #243a80; text-transform: uppercase; letter-spacing: 1px; font-size: 26px; }
+h2 { color: #243a80; font-size: 18px; margin-top: 28px; }
+
+.przewijanie { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; background: white; margin-top: 12px; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid #e8ebee; }
+th { color: #243a80; font-size: 14px; }
+
+label { display: flex; flex-direction: column; gap: 4px; max-width: 360px; margin-bottom: 12px; font-size: 14px; }
+input, select, textarea { padding: 8px; border: 1px solid #ccd3da; border-radius: 4px; font: inherit; background: white; }
+button { padding: 9px 18px; border: 0; border-radius: 20px; background: #007da5; color: white; cursor: pointer; margin-bottom: 8px; }
+button.maly { padding: 4px 10px; font-size: 13px; margin: 0 4px 0 0; }
+
+.karta { background: white; padding: 4px 24px 16px; margin: 24px 0; max-width: 420px; border-radius: 8px; }
+.logowanie { max-width: 360px; margin: 12vh auto; background: white; padding: 32px; border-radius: 8px; box-shadow: 0 0 12px #0001; }
+.blad { color: #b00020; }
+.sukces { color: #1b7a3a; }
+.szary { color: #888; }
+pre { background: white; padding: 16px; overflow-x: auto; }
+
+@media (max-width: 700px) {
+  .uklad { flex-direction: column; }
+  .menu { width: 100%; }
+  header, main { padding-left: 16px; padding-right: 16px; }
+}
