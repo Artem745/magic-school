@@ -2,9 +2,9 @@ services:
   db:
     image: gvenzl/oracle-free:23-slim-faststart
     environment:
-      ORACLE_PASSWORD: szkola123
-      APP_USER: szkola
-      APP_USER_PASSWORD: szkola123
+      ORACLE_PASSWORD: ${ORACLE_PASSWORD}
+      APP_USER: ${ORACLE_USER}
+      APP_USER_PASSWORD: ${APP_USER_PASSWORD}
     ports:
       - "1521:1521"
     volumes:
@@ -19,10 +19,10 @@ services:
   backend:
     build: ./backend
     environment:
-      ORACLE_USER: szkola
-      ORACLE_PASSWORD: szkola123
+      ORACLE_USER: ${ORACLE_USER}
+      ORACLE_PASSWORD: ${APP_USER_PASSWORD}
       ORACLE_DSN: db:1521/FREEPDB1
-      SECRET_KEY: 9d57e75469626ad33c02e153e4b1b25634fbf4a3e76b926d688829a65fba8f74
+      SECRET_KEY: ${SECRET_KEY}
     ports:
       - "8000:8000"
     depends_on:
