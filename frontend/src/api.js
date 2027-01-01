@@ -16,7 +16,7 @@ export async function api(sciezka, metoda = 'GET', dane) {
   if (odpowiedz.status === 401) {
     // token wygasl: wracamy do logowania
     localStorage.removeItem('uzytkownik')
-    window.location.href = '/'
+    window.location.href = '/logowanie'
   }
   if (!odpowiedz.ok) {
     const tekst = typeof wynik.detail === 'string' ? wynik.detail : 'Niepoprawne dane w formularzu'

@@ -26,6 +26,9 @@ VALUES ('Dolores', 'Umbridge', 'd.umbridge@szkola-magii.test', 'mgr', DATE '1995
 INSERT INTO nauczyciel (imie, nazwisko, email, tytul, data_zatrudnienia)
 VALUES ('Cuthbert', 'Binns', 'c.binns@szkola-magii.test', 'prof.', DATE '1950-09-01');
 
+INSERT INTO administrator (imie, nazwisko, email)
+VALUES ('Administrator', 'Systemu', 'admin@szkola-magii.test');
+
 INSERT INTO dom (nazwa, herb, id_opiekuna, rok_zalozenia)
 VALUES ('Gryffindor', 'lew',
         (SELECT id_nauczyciela FROM nauczyciel WHERE email = 'm.mcgonagall@szkola-magii.test'), 993);

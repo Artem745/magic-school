@@ -1,4 +1,3 @@
-
 CREATE OR REPLACE PACKAGE pkg_szkola AS
   c_prog_zagrozenia CONSTANT NUMBER := 3;
 
@@ -73,26 +72,16 @@ CREATE OR REPLACE PACKAGE BODY pkg_szkola AS
       WHERE id_domu = p_id_domu
       ORDER BY srednia_ogolna DESC NULLS LAST, nazwisko;
 
-    r_dom       c_domy%ROWTYPE;
-    r_uczen     c_uczniowie%ROWTYPE;
     v_uwaga     VARCHAR2(20);
     v_zagrozeni PLS_INTEGER;
   BEGIN
-    OPEN c_domy;
-    LOOP
-      FETCH c_domy INTO r_dom;
-      EXIT WHEN c_domy%NOTFOUND;
-
+    FOR r_dom IN c_domy LOOP
       DBMS_OUTPUT.PUT_LINE(r_dom.nazwa || ': srednia domu '
                            || NVL(TO_CHAR(r_dom.srednia, 'FM0.00'), 'brak')
                            || ', uczniow ' || r_dom.liczba);
       v_zagrozeni := 0;
 
-      OPEN c_uczniowie(r_dom.id_domu);
-      LOOP
-        FETCH c_uczniowie INTO r_uczen;
-        EXIT WHEN c_uczniowie%NOTFOUND;
-
+      FOR r_uczen IN c_uczniowie(r_dom.id_domu) LOOP
         v_uwaga := NULL;
         IF czy_zagrozony(r_uczen.id_ucznia) = 'T' THEN
           v_uwaga     := '  ZAGROZONY';
@@ -102,11 +91,9 @@ CREATE OR REPLACE PACKAGE BODY pkg_szkola AS
         DBMS_OUTPUT.PUT_LINE('.   ' || RPAD(r_uczen.uczen, 25)
                              || NVL(TO_CHAR(r_uczen.srednia_ogolna, 'FM0.00'), 'brak') || v_uwaga);
       END LOOP;
-      CLOSE c_uczniowie;
 
       DBMS_OUTPUT.PUT_LINE('.   zagrozonych: ' || v_zagrozeni);
     END LOOP;
-    CLOSE c_domy;
   END raport_srednich;
 
   PROCEDURE zmien_ocene (
@@ -173,7 +160,7 @@ CREATE OR REPLACE PACKAGE BODY pkg_szkola AS
 
   PROCEDURE zamknij_semestr (p_id_semestru IN semestr.id_semestru%TYPE) IS
     CURSOR c_zapisy IS
-      SELECT z.id_zapisu, u.imie || ' ' || u.nazwisko AS uczen, p.nazwa AS przedmiot
+      SELECT u.imie || ' ' || u.nazwisko AS uczen, p.nazwa AS przedmiot, z.srednia
       FROM zapis z
       JOIN uczen u     ON u.id_ucznia = z.id_ucznia
       JOIN przedmiot p ON p.id_przedmiotu = z.id_przedmiotu
@@ -182,7 +169,6 @@ CREATE OR REPLACE PACKAGE BODY pkg_szkola AS
 
     v_nazwa      semestr.nazwa%TYPE;
     v_status     semestr.status%TYPE;
-    v_srednia    zapis.srednia%TYPE;
     v_zapisow    PLS_INTEGER := 0;
     v_ponizej    PLS_INTEGER := 0;
   BEGIN
@@ -200,15 +186,14 @@ CREATE OR REPLACE PACKAGE BODY pkg_szkola AS
       RAISE_APPLICATION_ERROR(-20030, 'Semestr ' || v_nazwa || ' jest juz zamkniety');
     END IF;
 
+    -- srednie sa aktualne (liczy je trigger trg_ocena_srednia)
     FOR r IN c_zapisy LOOP
-      przelicz_srednie(r.id_zapisu);
       v_zapisow := v_zapisow + 1;
 
-      SELECT srednia INTO v_srednia FROM zapis WHERE id_zapisu = r.id_zapisu;
-      IF v_srednia < c_prog_zagrozenia THEN
+      IF r.srednia < c_prog_zagrozenia THEN
         v_ponizej := v_ponizej + 1;
         DBMS_OUTPUT.PUT_LINE('.   ' || RPAD(r.uczen, 25) || RPAD(r.przedmiot, 36)
-                             || TO_CHAR(v_srednia, 'FM0.00'));
+                             || TO_CHAR(r.srednia, 'FM0.00'));
       END IF;
     END LOOP;
 

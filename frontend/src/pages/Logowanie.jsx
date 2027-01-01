@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import { api } from '../api.js'
 import Komunikat from '../components/Komunikat.jsx'
 import { useAkcja, zFormularza } from '../hooks.js'
@@ -17,6 +18,7 @@ export default function Logowanie({ zaloguj }) {
       <label>Hasło<input name="haslo" type="password" required /></label>
       <button>Zaloguj</button>
       <Komunikat komunikat={komunikat} />
+      <p><Link to="/">← Strona główna</Link></p>
     </form>
   )
 }

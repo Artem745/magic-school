@@ -16,6 +16,14 @@ BEGIN
   INSERT INTO uczen (imie, nazwisko, data_urodzenia, rok_nauki, id_domu, email)
   VALUES (p_imie, p_nazwisko, p_data_urodzenia, p_rok_nauki, v_id_domu, p_email)
   RETURNING id_ucznia INTO p_id_ucznia;
+
+  -- nowy uczen od razu jest zapisany na przedmioty swojego roku
+  INSERT INTO zapis (id_ucznia, id_przedmiotu, id_semestru)
+  SELECT p_id_ucznia, p.id_przedmiotu, s.id_semestru
+  FROM przedmiot p
+  CROSS JOIN semestr s
+  WHERE p.rok_nauki = p_rok_nauki
+    AND s.status = 'OTWARTY';
 EXCEPTION
   WHEN NO_DATA_FOUND THEN
     RAISE_APPLICATION_ERROR(-20001, 'Nie ma domu o nazwie: ' || p_nazwa_domu);
@@ -76,6 +84,8 @@ CREATE OR REPLACE PROCEDURE wystaw_ocene (
   p_id_oceny        OUT ocena.id_oceny%TYPE
 ) AS
   v_id_nauczyciela przedmiot.id_nauczyciela%TYPE;
+  v_id_przedmiotu  przedmiot.id_przedmiotu%TYPE;
+  v_ile            PLS_INTEGER;
 BEGIN
   IF p_wartosc IS NULL OR p_wartosc NOT BETWEEN 1 AND 6
      OR p_waga IS NULL OR p_waga NOT BETWEEN 1 AND 5 THEN
@@ -83,7 +93,7 @@ BEGIN
   END IF;
 
   BEGIN
-    SELECT p.id_nauczyciela INTO v_id_nauczyciela
+    SELECT p.id_nauczyciela, p.id_przedmiotu INTO v_id_nauczyciela, v_id_przedmiotu
     FROM zapis z
     JOIN przedmiot p ON p.id_przedmiotu = z.id_przedmiotu
     WHERE z.id_zapisu = p_id_zapisu;
@@ -92,8 +102,19 @@ BEGIN
       RAISE_APPLICATION_ERROR(-20003, 'Nie ma takiego zapisu ucznia na przedmiot');
   END;
 
-  IF v_id_nauczyciela <> p_id_nauczyciela THEN
+  IF p_id_nauczyciela IS NULL OR v_id_nauczyciela <> p_id_nauczyciela THEN
     RAISE_APPLICATION_ERROR(-20004, 'Nauczyciel nie prowadzi tego przedmiotu');
+  END IF;
+
+  IF p_id_zaklecia IS NOT NULL THEN
+    SELECT COUNT(*) INTO v_ile
+    FROM zaklecie
+    WHERE id_zaklecia = p_id_zaklecia
+      AND id_przedmiotu = v_id_przedmiotu;
+
+    IF v_ile = 0 THEN
+      RAISE_APPLICATION_ERROR(-20014, 'Zaklecie nie nalezy do tego przedmiotu');
+    END IF;
   END IF;
 
   INSERT INTO ocena (id_zapisu, id_zaklecia, wartosc, waga, opis)
@@ -135,7 +156,7 @@ BEGIN
       RAISE_APPLICATION_ERROR(-20007, 'Nie ma przedmiotu o kodzie: ' || p_kod_przedmiotu);
   END;
 
-  IF v_id_nauczyciela <> p_id_nauczyciela THEN
+  IF p_id_nauczyciela IS NULL OR v_id_nauczyciela <> p_id_nauczyciela THEN
     RAISE_APPLICATION_ERROR(-20004, 'Nauczyciel nie prowadzi tego przedmiotu');
   END IF;
 
@@ -185,3 +206,86 @@ END raport_domu;
 /
 
 SHOW ERRORS PROCEDURE raport_domu
+
+-- masowy import ocen z tabeli OCENA_IMPORT (BULK COLLECT + FORALL)
+CREATE OR REPLACE PROCEDURE import_ocen (
+  p_zaimportowano OUT NUMBER
+) AS
+  c_partia CONSTANT PLS_INTEGER := 100;
+
+  CURSOR c_import IS
+    SELECT id_importu, id_zapisu, wartosc, data_wystawienia
+    FROM ocena_import
+    WHERE blad IS NULL
+    ORDER BY id_importu
+    FOR UPDATE;
+
+  TYPE t_wiersze IS TABLE OF c_import%ROWTYPE;
+  TYPE t_bledy   IS TABLE OF ocena_import.blad%TYPE INDEX BY PLS_INTEGER;
+  TYPE t_dobre   IS TABLE OF BOOLEAN INDEX BY PLS_INTEGER;
+
+  v_wiersze  t_wiersze;
+  v_bledy    t_bledy;  -- numer wiersza w partii -> tresc bledu
+  v_dobre    t_dobre;  -- numery wierszy bez bledu
+  v_nr       PLS_INTEGER;
+  v_kod      PLS_INTEGER;
+  v_bledow   PLS_INTEGER := 0;
+
+  e_bledy_forall EXCEPTION;
+  PRAGMA EXCEPTION_INIT(e_bledy_forall, -24381);
+BEGIN
+  p_zaimportowano := 0;
+
+  OPEN c_import;
+  LOOP
+    FETCH c_import BULK COLLECT INTO v_wiersze LIMIT c_partia;
+    EXIT WHEN v_wiersze.COUNT = 0;
+
+    v_bledy.DELETE;
+    v_dobre.DELETE;
+
+    BEGIN
+      FORALL i IN 1 .. v_wiersze.COUNT SAVE EXCEPTIONS
+        INSERT INTO ocena (id_zapisu, wartosc, opis, data_wystawienia)
+        VALUES (v_wiersze(i).id_zapisu, v_wiersze(i).wartosc, 'Import ocen',
+                NVL(v_wiersze(i).data_wystawienia, SYSDATE));
+    EXCEPTION
+      WHEN e_bledy_forall THEN
+        FOR j IN 1 .. SQL%BULK_EXCEPTIONS.COUNT LOOP
+          v_nr  := SQL%BULK_EXCEPTIONS(j).ERROR_INDEX;
+          v_kod := SQL%BULK_EXCEPTIONS(j).ERROR_CODE;
+          v_bledy(v_nr) := CASE v_kod
+                             WHEN 20030 THEN 'ORA-20030: semestr jest zamkniety'
+                             WHEN 2290  THEN 'ORA-02290: ocena musi byc od 1 do 6'
+                             WHEN 2291  THEN 'ORA-02291: nie ma takiego zapisu'
+                             WHEN 1400  THEN 'ORA-01400: brak zapisu lub oceny'
+                             ELSE SQLERRM(-v_kod)
+                           END;
+        END LOOP;
+    END;
+
+    -- srednie liczymy tez tutaj, bo przy bledach w FORALL trigger moze ich nie policzyc
+    FOR i IN 1 .. v_wiersze.COUNT LOOP
+      IF NOT v_bledy.EXISTS(i) THEN
+        v_dobre(i) := TRUE;
+        przelicz_srednie(v_wiersze(i).id_zapisu);
+      END IF;
+    END LOOP;
+
+    -- dobre wiersze usuwamy, przy blednych zapisujemy powod
+    FORALL i IN INDICES OF v_dobre
+      DELETE FROM ocena_import WHERE id_importu = v_wiersze(i).id_importu;
+
+    FORALL i IN INDICES OF v_bledy
+      UPDATE ocena_import SET blad = v_bledy(i) WHERE id_importu = v_wiersze(i).id_importu;
+
+    p_zaimportowano := p_zaimportowano + v_dobre.COUNT;
+    v_bledow        := v_bledow + v_bledy.COUNT;
+  END LOOP;
+  CLOSE c_import;
+
+  DBMS_OUTPUT.PUT_LINE('Zaimportowano: ' || p_zaimportowano || ', odrzucono: ' || v_bledow);
+END import_ocen;
+/
+
+SHOW ERRORS PROCEDURE import_ocen

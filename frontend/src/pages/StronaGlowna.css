@@ -1,0 +1,124 @@
+.glowna {
+  background: white;
+  min-height: 100vh;
+}
+
+.glowna .gora {
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 10%;
+}
+
+.marka {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.przycisk {
+  background: #243a80;
+  color: white;
+  padding: 10px 22px;
+  border-radius: 20px;
+  text-decoration: none;
+}
+
+.przycisk.jasny {
+  background: white;
+  color: #243a80;
+  font-weight: 600;
+}
+
+.baner {
+  background: linear-gradient(135deg, #101c4a, #243a80);
+  color: white;
+  padding: 80px 10% 110px;
+}
+
+.baner h1 {
+  color: white;
+  text-transform: none;
+  font-size: 42px;
+  margin: 0 0 8px;
+}
+
+.baner p {
+  font-size: 18px;
+  margin-bottom: 32px;
+}
+
+/* kafelki nachodza na baner */
+.kafelki {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  margin: -50px 10% 0;
+}
+
+.kafelki a {
+  background: #f3f4f6;
+  color: #333;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 24px 8px;
+}
+
+.kafelki a:nth-child(even) {
+  background: #e9eaed;
+}
+
+.kafelki a:hover {
+  background: #dbe3f5;
+}
+
+.kafelki span {
+  font-size: 34px;
+}
+
+.sekcja {
+  padding: 24px 10%;
+}
+
+.sekcja h2 {
+  font-size: 30px;
+  font-weight: 500;
+}
+
+.siatka {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.pole {
+  background: #243a80;
+  color: white;
+  text-align: center;
+  padding: 48px 8px;
+  font-size: 20px;
+}
+
+.glowna footer {
+  background: #101c4a;
+  color: white;
+  padding: 32px 10%;
+  margin-top: 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+@media (max-width: 700px) {
+
+  .kafelki,
+  .siatka {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .baner h1 {
+    font-size: 30px;
+  }
+}

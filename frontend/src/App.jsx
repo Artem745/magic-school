@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, Route, Routes, useNavigate } from 'react-router-dom'
+import { Navigate, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import Menu from './components/Menu.jsx'
 import Haslo from './pages/Haslo.jsx'
 import Import from './pages/Import.jsx'
@@ -10,6 +10,7 @@ import Przedmioty from './pages/Przedmioty.jsx'
 import Raporty from './pages/Raporty.jsx'
 import Semestry from './pages/Semestry.jsx'
 import Start from './pages/Start.jsx'
+import StronaGlowna from './pages/StronaGlowna.jsx'
 import Uczniowie from './pages/Uczniowie.jsx'
 import Zagrozeni from './pages/Zagrozeni.jsx'
 import Zaklecia from './pages/Zaklecia.jsx'
@@ -18,22 +19,26 @@ import { pozycje } from './pozycje.js'
 export default function App() {
   const [uzytkownik, setUzytkownik] = useState(() => JSON.parse(localStorage.getItem('uzytkownik')))
   const navigate = useNavigate()
+  const { pathname } = useLocation()
 
   function zaloguj(dane) {
     localStorage.setItem('uzytkownik', JSON.stringify(dane))
     setUzytkownik(dane)
-    navigate('/')
+    navigate('/start')
   }
 
   function wyloguj() {
     localStorage.removeItem('uzytkownik')
     setUzytkownik(null)
+    navigate('/')
   }
 
+  // strona glowna jest publiczna, reszta wymaga logowania
+  if (pathname === '/') return <StronaGlowna uzytkownik={uzytkownik} />
   if (!uzytkownik) return <Logowanie zaloguj={zaloguj} />
 
   const strony = {
-    '/': <Start uzytkownik={uzytkownik} />,
+    '/start': <Start uzytkownik={uzytkownik} />,
     '/uczniowie': <Uczniowie uzytkownik={uzytkownik} />,
     '/nauczyciele': <Nauczyciele />,
     '/przedmioty': <Przedmioty />,
@@ -60,7 +65,7 @@ export default function App() {
             {pozycje.filter((p) => p.role.includes(uzytkownik.rola)).map((p) => (
               <Route key={p.adres} path={p.adres} element={strony[p.adres]} />
             ))}
-            <Route path="*" element={<Navigate to="/" />} />
+            <Route path="*" element={<Navigate to="/start" />} />
           </Routes>
         </main>
       </div>

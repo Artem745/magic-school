@@ -1,10 +1,13 @@
--- lista do przelacznika uzytkownika
+-- wszyscy uzytkownicy (lista do resetu hasla)
 CREATE OR REPLACE VIEW v_uzytkownicy AS
 SELECT 'uczen' AS rola, id_ucznia AS id, imie || ' ' || nazwisko AS nazwa
 FROM uczen
 UNION ALL
 SELECT 'nauczyciel', id_nauczyciela, imie || ' ' || nazwisko
-FROM nauczyciel;
+FROM nauczyciel
+UNION ALL
+SELECT 'administrator', id_administratora, imie || ' ' || nazwisko
+FROM administrator;
 
 -- uczniowie z nazwa domu
 CREATE OR REPLACE VIEW v_uczniowie AS
@@ -71,6 +74,36 @@ JOIN przedmiot p     ON p.id_przedmiotu = z.id_przedmiotu;
 CREATE OR REPLACE VIEW v_kategorie AS
 SELECT id_ewidencji AS id, kategoria FROM ewidencja;
 
+CREATE OR REPLACE VIEW v_zagrozeni AS
+SELECT u.id_ucznia AS id, u.imie, u.nazwisko, u.rok_nauki,
+       d.nazwa AS dom, u.srednia_ogolna
+FROM uczen u
+JOIN dom d ON d.id_domu = u.id_domu
+WHERE pkg_szkola.czy_zagrozony(u.id_ucznia) = 'T';
+
+CREATE OR REPLACE VIEW v_bledy_importu AS
+SELECT id_importu AS id, id_zapisu, wartosc, data_wystawienia, blad
+FROM ocena_import
+WHERE blad IS NOT NULL;
+
+-- domy z opiekunem (lista do formularzy i raportu)
+CREATE OR REPLACE VIEW v_domy AS
+SELECT d.id_domu AS id, d.nazwa, d.herb, d.rok_zalozenia,
+       TRIM(n.tytul || ' ' || n.imie || ' ' || n.nazwisko) AS opiekun
+FROM dom d
+LEFT JOIN nauczyciel n ON n.id_nauczyciela = d.id_opiekuna;
+
+-- semestry (potrzebne id do zamykania semestru)
+CREATE OR REPLACE VIEW v_semestry AS
+SELECT id_semestru AS id, nazwa, data_od, data_do, status
+FROM semestr;
+
+-- historia zmian ocen
+CREATE OR REPLACE VIEW v_audyt AS
+SELECT id_audytu AS id, id_oceny, operacja, stara_wartosc, nowa_wartosc,
+       powod, uzytkownik, data_zmiany
+FROM audyt_ocen;
+
 PROMPT
 PROMPT Sprawdzenie widokow
 SELECT * FROM v_uzytkownicy FETCH FIRST 5 ROWS ONLY;
@@ -82,3 +115,4 @@ SELECT * FROM v_nauczyciele FETCH FIRST 5 ROWS ONLY;
 SELECT * FROM v_zapisy      FETCH FIRST 5 ROWS ONLY;
 SELECT * FROM v_zaklecia    FETCH FIRST 5 ROWS ONLY;
 SELECT * FROM v_kategorie;
+SELECT * FROM v_zagrozeni ORDER BY srednia_ogolna, nazwisko;

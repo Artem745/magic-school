@@ -3,7 +3,7 @@ const WSZYSCY = ['uczen', 'nauczyciel', 'administrator']
 const PRACOWNICY = ['nauczyciel', 'administrator']
 
 export const pozycje = [
-  { adres: '/', nazwa: 'Start', role: WSZYSCY },
+  { adres: '/start', nazwa: 'Start', role: WSZYSCY },
   { adres: '/uczniowie', nazwa: 'Uczniowie', role: PRACOWNICY },
   { adres: '/nauczyciele', nazwa: 'Nauczyciele', role: WSZYSCY },
   { adres: '/przedmioty', nazwa: 'Przedmioty', role: WSZYSCY },
