@@ -9,7 +9,6 @@ import Oceny from './pages/Oceny.jsx'
 import Przedmioty from './pages/Przedmioty.jsx'
 import Raporty from './pages/Raporty.jsx'
 import Semestry from './pages/Semestry.jsx'
-import Start from './pages/Start.jsx'
 import StronaGlowna from './pages/StronaGlowna.jsx'
 import Uczniowie from './pages/Uczniowie.jsx'
 import Zagrozeni from './pages/Zagrozeni.jsx'
@@ -24,7 +23,7 @@ export default function App() {
   function zaloguj(dane) {
     localStorage.setItem('uzytkownik', JSON.stringify(dane))
     setUzytkownik(dane)
-    navigate('/start')
+    navigate('/uczniowie')
   }
 
   function wyloguj() {
@@ -33,12 +32,12 @@ export default function App() {
     navigate('/')
   }
 
-  // strona glowna jest publiczna, reszta wymaga logowania
+  // Strona główna jest publiczna, reszta wymaga logowania
   if (pathname === '/') return <StronaGlowna uzytkownik={uzytkownik} />
+
   if (!uzytkownik) return <Logowanie zaloguj={zaloguj} />
 
   const strony = {
-    '/start': <Start uzytkownik={uzytkownik} />,
     '/uczniowie': <Uczniowie uzytkownik={uzytkownik} />,
     '/nauczyciele': <Nauczyciele />,
     '/przedmioty': <Przedmioty />,
@@ -54,18 +53,27 @@ export default function App() {
   return (
     <div className="uklad">
       <Menu rola={uzytkownik.rola} wyloguj={wyloguj} />
+
       <div className="prawa">
         <header>
           <strong>{uzytkownik.nazwa}</strong>
           <span className="szary">{uzytkownik.rola}</span>
         </header>
+
         <main>
           <Routes>
-            {/* tylko strony dostepne dla roli; backend i tak sprawdza uprawnienia */}
-            {pozycje.filter((p) => p.role.includes(uzytkownik.rola)).map((p) => (
-              <Route key={p.adres} path={p.adres} element={strony[p.adres]} />
-            ))}
-            <Route path="*" element={<Navigate to="/start" />} />
+            {/* Dostęp do stron zależy od roli użytkownika */}
+            {pozycje
+              .filter((p) => p.role.includes(uzytkownik.rola))
+              .map((p) => (
+                <Route
+                  key={p.adres}
+                  path={p.adres}
+                  element={strony[p.adres]}
+                />
+              ))}
+
+            <Route path="*" element={<Navigate to="/uczniowie" />} />
           </Routes>
         </main>
       </div>

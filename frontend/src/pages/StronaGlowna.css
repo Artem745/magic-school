@@ -1,124 +1,371 @@
 .glowna {
-  background: white;
   min-height: 100vh;
+  background: #fff;
+  color: #40394b;
 }
 
 .glowna .gora {
+  display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 16px 10%;
+  padding: 16px 7.5%;
+  background: #fff;
+  border-bottom: 1px solid #eeeaf2;
 }
 
 .marka {
-  font-size: 22px;
-  font-weight: 600;
+  color: #49345f;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: 700;
 }
 
-.przycisk {
-  background: #243a80;
-  color: white;
-  padding: 10px 22px;
-  border-radius: 20px;
+.marka-symbol {
+  color: #8d70a8;
+  margin-right: 5px;
+}
+
+.glowna .przycisk {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #59416f;
+  color: #fff;
+  padding: 12px 24px;
+  border-radius: 28px;
   text-decoration: none;
+  font-weight: 600;
+  transition: background .2s ease, transform .2s ease;
 }
 
-.przycisk.jasny {
-  background: white;
-  color: #243a80;
-  font-weight: 600;
+.glowna .przycisk:hover {
+  background: #73568d;
+  transform: translateY(-2px);
+}
+
+.glowna .przycisk.jasny {
+  background: #fff;
+  color: #59416f;
 }
 
 .baner {
-  background: linear-gradient(135deg, #101c4a, #243a80);
-  color: white;
-  padding: 80px 10% 110px;
+  position: relative;
+  overflow: hidden;
+  min-height: 360px;
+  display: flex;
+  align-items: center;
+  padding: 65px 7.5% 85px;
+  color: #fff;
+  background: linear-gradient(115deg, #30213f 0%, #513b68 58%, #6d5681 100%);
+}
+
+.baner-tresc {
+  position: relative;
+  z-index: 1;
+  max-width: 720px;
+}
+
+.nadtytul {
+  display: block;
+  margin-bottom: 10px;
+  color: #a58ab9;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 .baner h1 {
-  color: white;
+  margin: 0 0 12px;
+  color: #fff;
+  font-family: Georgia, serif;
+  font-size: clamp(34px, 4vw, 48px);
+  letter-spacing: 0;
   text-transform: none;
-  font-size: 42px;
-  margin: 0 0 8px;
 }
 
 .baner p {
+  margin: 0 0 28px;
+  color: #f0eaf4;
   font-size: 18px;
-  margin-bottom: 32px;
 }
 
-/* kafelki nachodza na baner */
+.baner-ozdoba {
+  position: absolute;
+  right: 12%;
+  top: 25px;
+  color: #ffffff12;
+  font-family: Georgia, serif;
+  font-size: 280px;
+  line-height: 1;
+}
+
 .kafelki {
+  position: relative;
+  z-index: 2;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  margin: -50px 10% 0;
+  grid-template-columns: repeat(3, 1fr);
+  margin: -38px 7.5% 0;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 10px 30px #34234318;
 }
 
 .kafelki a {
-  background: #f3f4f6;
-  color: #333;
-  text-decoration: none;
-  text-transform: uppercase;
-  font-size: 14px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 12px;
-  padding: 24px 8px;
+  gap: 10px;
+  padding: 22px 10px;
+  background: #fff;
+  color: #59416f;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 650;
+  border-right: 1px solid #eee8f2;
+  transition: background .2s ease;
 }
 
-.kafelki a:nth-child(even) {
-  background: #e9eaed;
+.kafelki a:last-child {
+  border-right: 0;
 }
 
 .kafelki a:hover {
-  background: #dbe3f5;
+  background: #f7f3fa;
 }
 
 .kafelki span {
-  font-size: 34px;
-}
-
-.sekcja {
-  padding: 24px 10%;
-}
-
-.sekcja h2 {
   font-size: 30px;
-  font-weight: 500;
+}
+
+.glowna .sekcja {
+  padding: 54px 7.5% 30px;
+}
+
+.sekcja-naglowek {
+  max-width: 680px;
+  margin: 0 auto 30px;
+  text-align: center;
+}
+
+.sekcja-naglowek .nadtytul {
+  color: #987eaa;
+}
+
+.sekcja-naglowek h2 {
+  margin: 0 0 10px;
+  color: #49345f;
+  font-family: Georgia, serif;
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.sekcja-naglowek p {
+  margin: 0;
+  color: #777080;
+  line-height: 1.6;
 }
 
 .siatka {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 20px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
 }
 
-.pole {
-  background: #243a80;
-  color: white;
+.karta-domu {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #e9e2ee;
+  border-radius: 10px;
+  box-shadow: 0 5px 18px #3a284b0d;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+
+.karta-domu:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 26px #3a284b1c;
+}
+
+.dom-zdjecie-wrap {
+  height: 180px;
+  overflow: hidden;
+  background: #eee9f2;
+}
+
+.dom-zdjecie {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  transition: transform .35s ease;
+}
+
+.karta-domu:hover .dom-zdjecie {
+  transform: scale(1.04);
+}
+
+.dom-tresc {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  padding: 18px 15px 20px;
   text-align: center;
-  padding: 48px 8px;
-  font-size: 20px;
+}
+
+.dom-herb {
+  width: 76px;
+  height: 76px;
+  object-fit: contain;
+  margin: 0 0 8px;
+  border-radius: 5px;
+}
+
+.dom-tresc h3 {
+  margin: 2px 0 8px;
+  color: #49345f;
+  font-family: Georgia, serif;
+  font-size: 22px;
+}
+
+.dom-opis {
+  min-height: 42px;
+  margin: 0 0 12px;
+  color: #625b69;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.dom-cechy {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 10px 8px;
+  background: #f8f5fa;
+  border-radius: 6px;
+  color: #655b6e;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.dom-cechy strong {
+  color: #59416f;
+}
+
+.dom-motto {
+  min-height: 48px;
+  margin: 12px 0 10px;
+  color: #81758b;
+  font-family: Georgia, serif;
+  font-size: 12px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.dom-link {
+  margin-top: auto;
+  color: #72558a;
+  font-size: 12px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.dom-link:hover {
+  color: #382448;
+  text-decoration: underline;
 }
 
 .glowna footer {
-  background: #101c4a;
-  color: white;
-  padding: 32px 10%;
-  margin-top: 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 48px;
+  padding: 28px 7.5%;
+  background: #f6f2f8;
+  color: #756a7d;
+  font-size: 12px;
+}
+
+.glowna footer div {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
+}
+
+.glowna footer strong {
+  color: #49345f;
+  font-family: Georgia, serif;
+  font-size: 18px;
+}
+
+@media (max-width: 1050px) {
+  .siatka {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
 }
 
 @media (max-width: 700px) {
-
-  .kafelki,
-  .siatka {
-    grid-template-columns: repeat(2, 1fr);
+  .glowna .gora {
+    padding: 14px 5%;
   }
 
-  .baner h1 {
-    font-size: 30px;
+  .marka {
+    font-size: 20px;
+  }
+
+  .glowna .gora .przycisk {
+    padding: 10px 16px;
+    font-size: 13px;
+  }
+
+  .baner {
+    min-height: 300px;
+    padding: 55px 6% 75px;
+  }
+
+  .baner p {
+    font-size: 15px;
+  }
+
+  .baner-ozdoba {
+    right: -30px;
+    top: 45px;
+    font-size: 190px;
+  }
+
+  .kafelki {
+    margin-right: 5%;
+    margin-left: 5%;
+  }
+
+  .kafelki a {
+    padding: 18px 5px;
+    font-size: 11px;
+  }
+
+  .glowna .sekcja {
+    padding: 42px 5% 20px;
+  }
+
+  .siatka {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .dom-zdjecie-wrap {
+    height: 210px;
+  }
+
+  .glowna footer {
+    align-items: flex-start;
+    flex-direction: column;
+    padding: 24px 5%;
   }
 }
