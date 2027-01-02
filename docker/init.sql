@@ -11,5 +11,3 @@ CONNECT szkola/szkola123@//localhost:1521/FREEPDB1
 @/sql/05_triggery.sql
 @/sql/06_widoki.sql
 @/sql/07_logowanie.sql
-
-#ТУТ ПАРОЛІ ЄЄ
