@@ -23,6 +23,7 @@ STATUS = {
     20030: 409,  # semestr zamkniety
     20031: 409,  # zakazana zmiana oceny
     20032: 409,  # nie mozna otworzyc semestru
+    20033: 422,  # data spoza semestru
     20014: 422,  # zaklecie z innego przedmiotu
     # logowanie (07_logowanie.sql)
     20050: 400,  # zly e-mail lub haslo (401 zostaje dla braku tokena)

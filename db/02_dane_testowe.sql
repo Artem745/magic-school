@@ -28,6 +28,8 @@ VALUES ('Cuthbert', 'Binns', 'c.binns@szkola-magii.test', 'prof.', DATE '1950-09
 
 INSERT INTO administrator (imie, nazwisko, email)
 VALUES ('Administrator', 'Systemu', 'admin@szkola-magii.test');
+INSERT INTO administrator (imie, nazwisko, email)
+VALUES ('Administrator', 'Systemu', 'admin1@szkola-magii.test');
 
 INSERT INTO dom (nazwa, herb, id_opiekuna, rok_zalozenia)
 VALUES ('Gryffindor', 'lew',
@@ -285,12 +287,12 @@ SET srednia_ogolna = (SELECT ROUND(AVG(z.srednia), 2)
                       WHERE z.id_ucznia = u.id_ucznia
                         AND s.status = 'OTWARTY');
 
-INSERT INTO ocena_import (id_zapisu, wartosc, data_wystawienia)
-SELECT MIN(id_zapisu), 5, DATE '2026-12-01' FROM zapis;
-INSERT INTO ocena_import (id_zapisu, wartosc, data_wystawienia)
-SELECT MAX(id_zapisu), 4.5, DATE '2026-12-01' FROM zapis;
-INSERT INTO ocena_import (id_zapisu, wartosc, data_wystawienia)
-SELECT MAX(id_zapisu), 7, DATE '2026-12-01' FROM zapis;
+-- INSERT INTO ocena_import (id_zapisu, wartosc, data_wystawienia)
+-- SELECT MIN(id_zapisu), 5, DATE '2026-12-01' FROM zapis;
+-- INSERT INTO ocena_import (id_zapisu, wartosc, data_wystawienia)
+-- SELECT MAX(id_zapisu), 4.5, DATE '2026-12-01' FROM zapis;
+-- INSERT INTO ocena_import (id_zapisu, wartosc, data_wystawienia)
+-- SELECT MAX(id_zapisu), 7, DATE '2026-12-01' FROM zapis;
 
 COMMIT;
 

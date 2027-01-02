@@ -259,6 +259,7 @@ BEGIN
                              WHEN 2290  THEN 'ORA-02290: ocena musi byc od 1 do 6'
                              WHEN 2291  THEN 'ORA-02291: nie ma takiego zapisu'
                              WHEN 1400  THEN 'ORA-01400: brak zapisu lub oceny'
+                             WHEN 20033 THEN 'ORA-20033: data spoza semestru'
                              ELSE SQLERRM(-v_kod)
                            END;
         END LOOP;

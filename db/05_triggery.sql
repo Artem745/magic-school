@@ -4,13 +4,16 @@ FOR EACH ROW
 DECLARE
   v_nazwa  semestr.nazwa%TYPE;
   v_status semestr.status%TYPE;
+  v_od  semestr.data_od%TYPE;
+  v_do  semestr.data_do%TYPE;
 BEGIN
   IF DELETING THEN
     RAISE_APPLICATION_ERROR(-20031, 'Ocen nie mozna usuwac, mozna je tylko anulowac');
   END IF;
 
   BEGIN
-    SELECT s.nazwa, s.status INTO v_nazwa, v_status
+    SELECT s.nazwa, s.status, s.data_od, s.data_do
+    INTO v_nazwa, v_status, v_od, v_do
     FROM zapis z
     JOIN semestr s ON s.id_semestru = z.id_semestru
     WHERE z.id_zapisu = :NEW.id_zapisu;
@@ -21,6 +24,10 @@ BEGIN
 
   IF v_status = 'ZAMKNIETY' THEN
     RAISE_APPLICATION_ERROR(-20030, 'Semestr ' || v_nazwa || ' jest zamkniety, ocen nie mozna zmieniac');
+  END IF;
+  
+  IF INSERTING AND TRUNC(:NEW.data_wystawienia) NOT BETWEEN v_od AND v_do THEN
+    RAISE_APPLICATION_ERROR(-20033, 'Data oceny poza semestrem ' || v_nazwa);
   END IF;
 
   IF UPDATING THEN
